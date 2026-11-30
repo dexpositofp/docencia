@@ -40,455 +40,3382 @@
   </div>
 </header>
 
+
 <div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="Unit index">
-    <h2>Contents</h2>
-    <nav>
-      <ul class="toc" id="toc">
-        <li><a href="#internet-vs-web">1. The Internet vs. The Web</a></li>
-        <li><a href="#website-vs-webapp">2. Website vs Web Application</a></li>
-        <li><a href="#evolution">3. Evolution: From Static to Dynamic</a></li>
-        <li><a href="#browsing">4. Browsing, Search Techniques, and URLs</a></li>
-        <li><a href="#examples">5. Real-World Web Applications</a></li>
-      </ul>
-    </nav>
-  </aside>
+    <aside class="sidebar" id="sidebar" aria-label="Índice del contenido">
+        <h2>Contenidos</h2>
+        <nav>
+            <ul class="toc" id="toc">
+                <li><a href="#que-es-cms">¿Qué es un CMS?</a></li>
+                <li><a href="#principales-cms">Principales CMS</a></li>
+                <li><a href="#introduccion-wordpress">Introducción a WordPress</a></li>
+                <li><a href="#docker-conceptos">Docker: Conceptos Fundamentales</a>
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                        <li><a href="#que-es-docker">¿Qué es Docker?</a></li>
+                        <li><a href="#contenedores-vs-vm">Contenedores vs VMs</a></li>
+                        <li><a href="#imagenes-contenedores">Imágenes y Contenedores</a></li>
+                        <li><a href="#docker-compose">Docker Compose</a></li>
+                        <li><a href="#volumenes">Volúmenes</a></li>
+                    </ul>
+                </li>
+                <li><a href="#instalacion-wordpress">Instalación de WordPress con Docker</a>
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                        <li><a href="#instalar-docker">Instalar Docker</a></li>
+                        <li><a href="#estructura-proyecto">Estructura del Proyecto</a></li>
+                        <li><a href="#docker-compose-yml">Crear docker-compose.yml</a></li>
+                        <li><a href="#levantar-servicios">Levantar los Servicios</a></li>
+                        <li><a href="#instalar-wordpress-web">Instalar WordPress (web)</a></li>
+                    </ul>
+                </li>
+                <li><a href="#configuracion-wordpress">Configuración de WordPress</a></li>
+                <li><a href="#temas-plantillas">Temas y Plantillas</a>
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                        <li><a href="#elegir-tema">Elegir un Tema</a></li>
+                        <li><a href="#personalizador">El Personalizador</a></li>
+                        <li><a href="#child-themes">Child Themes</a></li>
+                        <li><a href="#css-personalizado">CSS Personalizado</a></li>
+                    </ul>
+                </li>
+                <li><a href="#usuarios-roles">Usuarios y Roles</a></li>
+                <li><a href="#plugins">Plugins</a>
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                        <li><a href="#que-son-plugins">¿Qué son los Plugins?</a></li>
+                        <li><a href="#instalar-plugins">Instalar Plugins</a></li>
+                        <li><a href="#configurar-plugins">Configurar Plugins</a></li>
+                        <li><a href="#buenas-practicas-plugins">Buenas Prácticas</a></li>
+                    </ul>
+                </li>
+                <li><a href="#woocommerce">WooCommerce</a>
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                        <li><a href="#que-es-woocommerce">¿Qué es WooCommerce?</a></li>
+                        <li><a href="#instalar-woocommerce">Instalar WooCommerce</a></li>
+                        <li><a href="#configurar-tienda">Configurar la Tienda</a></li>
+                        <li><a href="#productos">Gestión de Productos</a></li>
+                    </ul>
+                </li>
+                <li><a href="#alternativas">Alternativas de Instalación</a></li>
+            </ul>
+        </nav>
+    </aside>
 
-  <div class="backdrop" id="backdrop" hidden></div>
+    <div class="backdrop" id="backdrop" hidden></div>
 
-  <main class="content">
-    <header class="page">
-      <h1 id="intro">CMS</h1>
-      <p class="muted">
-        Discover how Content Management Systems simplify website creation and maintenance, empowering users to build and manage content without coding.
-      </p>
-    </header>
-    
-   
+    <main class="content">
+        <header class="page">
+            <h1>Gestores de Contenido (CMS) y WordPress</h1>
+            <p class="muted">
+                Guía completa para entender qué son los CMS, cómo instalar WordPress con Docker,
+                y cómo configurarlo, personalizarlo y extenderlo con plugins y WooCommerce.
+            </p>
+        </header>
 
-    <section id="cms-overview">
-      <h2>1. Introduction to Content Management Systems (CMS)</h2>
-    
-      <p>
-        A <strong>Content Management System (CMS)</strong> is software designed to simplify the creation, editing, organization, and delivery of digital content—especially for websites—as an intuitive, user-friendly interface. It empowers users to build and manage online content without extensive technical knowledge. 
-      </p>
-    
-      <h3>1.1 How a CMS Works</h3>
-      <p>
-        A Content Management System (CMS) is a software platform that allows users to create, manage, and modify digital content on a website without needing to write code from scratch.
-        It separates the content from the design and structure of the website, making it easier to manage.
-      </p>
-    
-      <p>
-        At its core, a CMS has two main components:
-      </p>
-      <ul>
-        <li><strong>Content Management Application (CMA):</strong> This is the part that users interact with — a graphical user interface (GUI) where they can write, edit, and publish content. No programming skills are needed to use it.</li>
-        <li><strong>Content Delivery Application (CDA):</strong> This is the backend part that compiles the content and templates, stores them in the database, and renders them to users when they visit the site.</li>
-      </ul>
-    
-      <p>
-        When a user visits a page, the CMS retrieves the content from a database, combines it with a design template, and displays it as a complete web page in the browser.
-        This process is done dynamically, which means changes can be reflected immediately without manual intervention.
-      </p>
-    
-      <p>
-        For example, if you write a blog post using a CMS, the system will save your content in the database. When someone visits your blog, the CMS retrieves your post, applies the visual layout, and serves it as a finished web page.
-      </p>
-    
-      <div class="callout info">
-        <p><strong>Did you know?</strong> Some CMSs offer visual page builders, allowing users to design pages with drag-and-drop tools—perfect for non-technical users.</p>
-      </div>
-    
-      <h4>Mini Challenge</h4>
-      <ol>
-        <li>Research a popular CMS (e.g., WordPress, Joomla, Drupal) and explain how it handles content storage and presentation.</li>
-        <li>Create a diagram that shows the flow of content in a CMS — from writing a post to displaying it in the browser.</li>
-      </ol>
-    
-      <h3>1.2 Infrastructure Required</h3>
-  <p>
-    To run a CMS, you need a specific set of hardware and software resources that work together to deliver content to users. This infrastructure can be hosted on your own servers (self-hosted) or managed by a cloud provider (hosted solution).
-  </p>
+        <!-- ============ ¿QUÉ ES UN CMS? ============ -->
+        <section id="que-es-cms">
+            <h2>¿Qué es un CMS?</h2>
 
-  <p>
-    The basic infrastructure required to run a CMS includes:
-  </p>
+            <p>
+                Un <strong>CMS (Content Management System)</strong> o <strong>Sistema de Gestión de Contenidos</strong>
+                es una aplicación software que permite crear, gestionar y modificar contenido digital sin necesidad
+                de tener conocimientos técnicos de programación.
+            </p>
 
-  <ul>
-    <li>
-      <strong>Web Server:</strong> Software like Apache or Nginx that handles HTTP requests from users and delivers web pages. It acts as the bridge between the CMS and the user's browser.
-    </li>
-    <li>
-      <strong>Database Server:</strong> CMS platforms store all content (articles, pages, users, settings) in a database such as MySQL or MariaDB.
-    </li>
-    <li>
-      <strong>Server-Side Scripting Language:</strong> Most CMSs are built using PHP, so the server must support it. Some CMSs may use Python, Node.js, or other languages.
-    </li>
-    <li>
-      <strong>File System / Storage:</strong> Media files (images, videos, documents) are stored in folders accessible to the CMS. Proper storage configuration is essential for performance and security.
-    </li>
-    <li>
-      <strong>Domain Name & DNS:</strong> A registered domain (e.g., mywebsite.com) and correctly configured DNS records so users can access your CMS online.
-    </li>
-    <li>
-      <strong>Optional - SSL Certificate:</strong> Enables secure connections (HTTPS), especially important for CMSs managing user data or e-commerce.
-    </li>
-  </ul>
+            <h3>Características principales de un CMS</h3>
+            <ul>
+                <li><strong>Interfaz de administración intuitiva:</strong> Panel web desde el que gestionar todo el contenido</li>
+                <li><strong>Separación contenido-presentación:</strong> El contenido está separado del diseño visual</li>
+                <li><strong>Gestión de usuarios:</strong> Diferentes roles con diferentes permisos (administrador, editor, autor...)</li>
+                <li><strong>Sistema de plantillas:</strong> Temas o templates que definen el aspecto visual</li>
+                <li><strong>Extensibilidad:</strong> Plugins o módulos que añaden funcionalidades</li>
+                <li><strong>Gestión multimedia:</strong> Biblioteca de medios para imágenes, vídeos, documentos...</li>
+                <li><strong>SEO-friendly:</strong> Herramientas para optimización en buscadores</li>
+                <li><strong>Multi-dispositivo:</strong> Responsive design adaptado a móviles y tablets</li>
+            </ul>
 
-  <p>
-    If you opt for a cloud-based or managed CMS solution (like WordPress.com or Wix), this entire infrastructure is abstracted for you. But in self-hosted setups, you must configure and maintain these components yourself.
-  </p>
+            <h3>Ventajas de usar un CMS</h3>
+            <div class="demo">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Ventaja</th>
+                        <th>Descripción</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Facilidad de uso</strong></td>
+                        <td>No requiere conocimientos de programación para gestionar contenidos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rapidez de desarrollo</strong></td>
+                        <td>Un sitio web puede estar listo en horas/días en lugar de semanas/meses</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coste reducido</strong></td>
+                        <td>La mayoría son open source y gratuitos (WordPress, Joomla, Drupal...)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comunidad y soporte</strong></td>
+                        <td>Amplia comunidad de desarrolladores, foros, documentación, tutoriales</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Actualizaciones</strong></td>
+                        <td>Mejoras de seguridad y nuevas funcionalidades de forma regular</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Escalabilidad</strong></td>
+                        <td>Pueden crecer desde blogs pequeños hasta portales corporativos grandes</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
-  <div class="callout tip">
-    <p>
-      <strong>Tip:</strong> Many hosting providers offer one-click installations for CMSs like WordPress, which automatically configure the server, PHP, and database for you.
-    </p>
-  </div>
+            <h3>Tipos de contenido que se pueden gestionar</h3>
+            <ul>
+                <li><strong>Páginas web estáticas:</strong> Inicio, Sobre nosotros, Contacto...</li>
+                <li><strong>Blog/Noticias:</strong> Artículos ordenados cronológicamente</li>
+                <li><strong>Tiendas online:</strong> Catálogo de productos, carrito, checkout</li>
+                <li><strong>Foros y comunidades:</strong> Discusiones entre usuarios</li>
+                <li><strong>Portfolios:</strong> Galerías de trabajos, proyectos</li>
+                <li><strong>Sitios corporativos:</strong> Webs de empresas con múltiples secciones</li>
+                <li><strong>Plataformas educativas:</strong> Cursos, lecciones, evaluaciones</li>
+            </ul>
 
-  <h4>Mini Challenges</h4>
-  <ol>
-    <li>List the software components required to run a WordPress CMS on a local server using tools like XAMPP or MAMP.</li>
-    <li>Compare two types of hosting for CMSs: shared hosting and cloud hosting. Which one would you recommend for a personal blog?</li>
-  </ol>
-    
-      <h3>1.3 Advantages of Using a CMS</h3>
+            <div class="media-box">
+                <img src="img/01_cms_concepto.jpeg" alt="Diagrama conceptual de un CMS mostrando la separación entre contenido, gestión y presentación">
+                <p class="media-caption">Figura 1: Arquitectura conceptual de un CMS</p>
+            </div>
+        </section>
 
-      <p>
-        A Content Management System (CMS) simplifies the creation, management, and updating of digital content. It provides powerful tools that allow even non-technical users to build and maintain websites with ease. Below are the key advantages of using a CMS:
-      </p>
-    
-      <ul>
-        <li>
-          <strong>Ease of Use:</strong> Most CMSs have intuitive, user-friendly interfaces that allow users to create and edit pages using visual editors without needing to write code.
-        </li>
-        <li>
-          <strong>Separation of Content and Design:</strong> Content is stored separately from templates and styles. This makes it easy to redesign a site without rewriting all the content.
-        </li>
-        <li>
-          <strong>Collaboration and Roles:</strong> CMSs allow multiple users to work on a website simultaneously, with role-based permissions (e.g., authors, editors, administrators).
-        </li>
-        <li>
-          <strong>Plugins and Extensions:</strong> You can add new features (e.g., contact forms, SEO tools, e-commerce) by installing plugins—no coding required.
-        </li>
-        <li>
-          <strong>Templates and Themes:</strong> Ready-made design templates make it quick to launch a professional-looking website.
-        </li>
-        <li>
-          <strong>SEO Optimization:</strong> Many CMSs include tools for managing SEO-friendly URLs, metadata, and sitemaps to improve visibility in search engines.
-        </li>
-        <li>
-          <strong>Multilingual Support:</strong> Easily create content in multiple languages to reach a wider audience.
-        </li>
-        <li>
-          <strong>Community and Support:</strong> Popular CMSs like WordPress, Joomla, or Drupal have large communities that offer free tutorials, forums, and technical support.
-        </li>
-        <li>
-          <strong>Scalability:</strong> CMSs can handle small blogs as well as large corporate websites with thousands of pages and users.
-        </li>
-      </ul>
-    
-      <div class="callout info">
-        <p>
-          <strong>Example:</strong> A small business owner can use WordPress to launch a website in hours, using a free theme, a contact form plugin, and some custom content—without hiring a web developer.
-        </p>
-      </div>
-    
-      <h4>Mini Challenge</h4>
-      <ol>
-        <li>Write down three advantages of using a CMS for building a personal portfolio website.</li>
-        <li>Find and name one plugin or feature from WordPress that helps with SEO. How does it help improve a website's visibility?</li>
-      </ol>
-    
-      <h3>1.4 Disadvantages and Challenges</h3>
+        <!-- ============ PRINCIPALES CMS ============ -->
+        <section id="principales-cms">
+            <h2>Principales CMS a Nivel Mundial</h2>
 
-  <p>
-    While Content Management Systems offer many benefits, it's important to understand their limitations as well. Choosing a CMS involves weighing both the advantages and the challenges, depending on the project's needs.
-  </p>
+            <p>
+                Existen cientos de CMS, pero algunos dominan claramente el mercado por su facilidad de uso,
+                comunidad, extensibilidad y madurez tecnológica.
+            </p>
 
-  <ul>
-    <li>
-      <strong>Performance Overhead:</strong> CMS platforms often load many features by default, which can slow down websites if not optimized properly. Additional plugins can further affect performance.
-    </li>
-    <li>
-      <strong>Security Risks:</strong> CMSs are common targets for cyberattacks. Using outdated plugins, weak passwords, or failing to update the CMS regularly can expose the site to vulnerabilities.
-    </li>
-    <li>
-      <strong>Customization Limits:</strong> While many plugins and themes exist, creating very specific custom features might still require coding knowledge or developer support.
-    </li>
-    <li>
-      <strong>Plugin Conflicts:</strong> Using too many plugins or ones from unreliable sources can cause compatibility issues, break site functionality, or introduce bugs.
-    </li>
-    <li>
-      <strong>Learning Curve:</strong> Although CMSs are designed to be user-friendly, mastering them (especially complex ones like Drupal) can take time, especially for managing advanced features or troubleshooting.
-    </li>
-    <li>
-      <strong>Database Dependency:</strong> CMSs rely heavily on databases. If the database becomes corrupted or inaccessible, the entire site may crash or fail to load.
-    </li>
-    <li>
-      <strong>Maintenance Required:</strong> Regular updates (CMS core, themes, plugins) are necessary to ensure functionality and security. This requires attention and ongoing effort.
-    </li>
-  </ul>
+            <h3>Cuota de mercado (2024)</h3>
+            <div class="demo">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>CMS</th>
+                        <th>% de mercado</th>
+                        <th>Tipo</th>
+                        <th>Lenguaje</th>
+                        <th>Uso principal</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>WordPress</strong></td>
+                        <td>~43%</td>
+                        <td>Open Source</td>
+                        <td>PHP</td>
+                        <td>Blogs, webs corporativas, tiendas (WooCommerce)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Shopify</strong></td>
+                        <td>~4%</td>
+                        <td>SaaS (pago)</td>
+                        <td>Ruby</td>
+                        <td>E-commerce exclusivamente</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wix</strong></td>
+                        <td>~3%</td>
+                        <td>SaaS (freemium)</td>
+                        <td>-</td>
+                        <td>Webs pequeñas, portfolios, landing pages</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Squarespace</strong></td>
+                        <td>~2%</td>
+                        <td>SaaS (pago)</td>
+                        <td>-</td>
+                        <td>Portfolios creativos, webs elegantes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Joomla</strong></td>
+                        <td>~2%</td>
+                        <td>Open Source</td>
+                        <td>PHP</td>
+                        <td>Portales complejos, intranets</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Drupal</strong></td>
+                        <td>~1.5%</td>
+                        <td>Open Source</td>
+                        <td>PHP</td>
+                        <td>Sitios gubernamentales, corporativos grandes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Otros</strong></td>
+                        <td>~44.5%</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>HTML estático, custom, otros CMS</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
-  <div class="callout warn">
-    <p>
-      <strong>Example:</strong> A small blog using WordPress might be hacked because of an outdated theme or plugin. The user must restore a backup and learn how to secure the site better.
-    </p>
-  </div>
+            <h3>WordPress: El líder indiscutible</h3>
+            <p>
+                <strong>WordPress alimenta más del 43% de TODAS las webs de Internet</strong> (datos de W3Techs, 2024).
+                Esto significa que casi 1 de cada 2 sitios web que visitas está hecho con WordPress.
+            </p>
 
-  <h4>Mini Challenge</h4>
-  <ol>
-    <li>List two potential risks of using too many plugins on a CMS site. What can be done to avoid them?</li>
-    <li>Research and write one security best practice for WordPress websites.</li>
-  </ol>
-    
-      <h3>1.5 Popular CMS Platforms</h3>
-      <p>
-        There are many CMS platforms available, each with unique features, advantages, and ideal use cases. Choosing the right CMS depends on the type of website, the user’s technical skills, and the project's specific requirements.
-      </p>
-    
-      <ul>
-        <li>
-          <strong>WordPress</strong> – <em>Most popular CMS globally.</em><br>
-          Originally built for blogging, WordPress now powers over 40% of all websites. It supports everything from simple blogs to e-commerce and portfolio sites. It offers thousands of themes and plugins, a user-friendly dashboard, and a large community.
-        </li>
-        <li>
-          <strong>Joomla</strong> – <em>More flexible but less beginner-friendly than WordPress.</em><br>
-          Joomla is suitable for complex websites and portals. It offers powerful user management and multilingual support but may require more technical knowledge for customization.
-        </li>
-        <li>
-          <strong>Drupal</strong> – <em>Advanced CMS for developers and large-scale projects.</em><br>
-          Highly customizable and secure, Drupal is ideal for institutions, governments, and complex data-driven sites. However, it has a steep learning curve and is best handled by experienced users.
-        </li>
-        <li>
-          <strong>Shopify</strong> – <em>Focused on e-commerce.</em><br>
-          A cloud-based CMS designed specifically for online stores. It handles inventory, payments, shipping, and product management with ease. It’s easy to use but has monthly fees and limited flexibility outside e-commerce.
-        </li>
-        <li>
-          <strong>Ghost</strong> – <em>Minimalist and fast blogging platform.</em><br>
-          Ideal for publishers and writers who want a clean, modern, and fast blogging experience. Ghost is focused on performance and simplicity.
-        </li>
-        <li>
-          <strong>Webflow</strong> – <em>Design-focused CMS for custom websites.</em><br>
-          Combines visual design tools with CMS capabilities. Great for designers and agencies who want more creative control without coding everything from scratch.
-        </li>
-        <li>
-          <strong>Wix</strong> / <strong>Squarespace</strong> – <em>All-in-one website builders.</em><br>
-          These platforms offer drag-and-drop interfaces for building visually appealing sites quickly. They are user-friendly but less customizable than open-source CMSs.
-        </li>
-      </ul>
-    
-      <div class="callout info">
-        <p>
-          <strong>Tip:</strong> WordPress is often the best starting point for beginners due to its ease of use, active community, and wide range of plugins. However, for more complex or specific needs, exploring alternatives like Drupal or Webflow can be beneficial.
-        </p>
-      </div>
-    
-      <h4>Activity</h4>
-      <ol>
-        <li>Choose one CMS from the list and write a short summary of its main features, advantages, and when you would recommend using it.</li>
-        <li>Compare WordPress and one other CMS (e.g., Drupal or Joomla) based on flexibility, ease of use, and performance.</li>
-      </ol>
-    
-      <h2>2. WordPress</h2>
-    
-      <h3>2.1 What Is WordPress?</h3>
+            <h4>¿Por qué WordPress es tan popular?</h4>
+            <ul>
+                <li><strong>Gratuito y open source:</strong> Código libre, sin coste de licencias</li>
+                <li><strong>Facilísimo de usar:</strong> Interfaz intuitiva, instalación en 5 minutos</li>
+                <li><strong>Ecosistema enorme:</strong> +60.000 plugins gratuitos, +10.000 temas</li>
+                <li><strong>Comunidad gigantesca:</strong> Millones de desarrolladores, foros, tutoriales</li>
+                <li><strong>SEO-friendly por defecto:</strong> Código limpio, URLs amigables, plugins SEO potentes</li>
+                <li><strong>Flexible:</strong> Desde blogs personales hasta portales empresariales y tiendas</li>
+                <li><strong>Hosting económico:</strong> Funciona en cualquier hosting con PHP y MySQL</li>
+                <li><strong>Actualizaciones constantes:</strong> Nuevas versiones cada pocos meses</li>
+            </ul>
 
-  <p>
-    WordPress is the world’s most popular open-source content management system (CMS), used by over 40% of all websites on the internet. Originally developed as a blogging platform in 2003, it has evolved into a full-featured tool for building everything from personal blogs to corporate websites, online stores, portfolios, and learning platforms.
-  </p>
+            <h3>Comparativa: WordPress vs otros CMS</h3>
+            <div class="demo">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>WordPress</th>
+                        <th>Joomla</th>
+                        <th>Drupal</th>
+                        <th>Shopify</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Facilidad de uso</strong></td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td>⭐⭐⭐</td>
+                        <td>⭐⭐</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flexibilidad</strong></td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td>⭐⭐⭐⭐</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td>⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comunidad/Soporte</strong></td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td>⭐⭐⭐</td>
+                        <td>⭐⭐⭐⭐</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Plugins/Extensiones</strong></td>
+                        <td>60.000+</td>
+                        <td>8.000+</td>
+                        <td>46.000+</td>
+                        <td>7.000+</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coste</strong></td>
+                        <td>Gratis</td>
+                        <td>Gratis</td>
+                        <td>Gratis</td>
+                        <td>Desde $29/mes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Curva de aprendizaje</strong></td>
+                        <td>Baja</td>
+                        <td>Media</td>
+                        <td>Alta</td>
+                        <td>Baja</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mejor para...</strong></td>
+                        <td>Todo tipo de webs</td>
+                        <td>Portales complejos</td>
+                        <td>Empresas grandes</td>
+                        <td>E-commerce exclusivo</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
-  <p>
-    WordPress allows users to create, manage, and publish content through an intuitive interface without needing advanced programming knowledge. It separates content from design, making it easy to update pages, articles, or media without touching a single line of code.
-  </p>
+            <div class="media-box">
+                <img src="img/02_cms_cuota_mercado.jpeg" alt="Gráfico circular mostrando la cuota de mercado de los principales CMS">
+                <p class="media-caption">Figura 2: Cuota de mercado de los principales CMS (2024)</p>
+            </div>
+        </section>
 
-  <h4>Key Features</h4>
-  <ul>
-    <li><strong>Open-source:</strong> Free to use, modify, and redistribute.</li>
-    <li><strong>Extensible:</strong> Thousands of plugins and themes allow for endless customization.</li>
-    <li><strong>User-friendly:</strong> Easy for beginners, with advanced features for developers.</li>
-    <li><strong>SEO-friendly:</strong> Built with search engine optimization in mind.</li>
-    <li><strong>Large community:</strong> Supported by millions of users, developers, and contributors worldwide.</li>
-  </ul>
+        <!-- ============ INTRODUCCIÓN A WORDPRESS ============ -->
+        <section id="introduccion-wordpress">
+            <h2>Introducción a WordPress</h2>
 
-  <h4>Two Versions of WordPress</h4>
-  <ul>
-    <li><strong>WordPress.org:</strong> The self-hosted version. You download and install it on your own hosting service. Full control, flexibility, and the ability to install custom plugins/themes.</li>
-    <li><strong>WordPress.com:</strong> A hosted version managed by Automattic. No need to manage a server, but it comes with some limitations unless you pay for premium plans.</li>
-  </ul>
+            <h3>Historia de WordPress</h3>
+            <p>
+                WordPress nació en <strong>2003</strong> de la mano de <strong>Matt Mullenweg</strong> y
+                <strong>Mike Little</strong> como un fork (bifurcación) de b2/cafelog, un sistema de blogging
+                que había quedado abandonado. Inicialmente era solo para blogs, pero con el tiempo evolucionó
+                hasta convertirse en un CMS completo capaz de crear cualquier tipo de web.
+            </p>
 
-  <h4>What Can You Build with WordPress?</h4>
-  <ul>
-    <li>Personal blogs and portfolios</li>
-    <li>Business websites and landing pages</li>
-    <li>Online stores (with plugins like WooCommerce)</li>
-    <li>News and magazine sites</li>
-    <li>E-learning platforms (using LMS plugins)</li>
-    <li>Membership sites or forums</li>
-  </ul>
+            <h4>Hitos importantes:</h4>
+            <ul>
+                <li><strong>2003:</strong> Primera versión de WordPress (0.7)</li>
+                <li><strong>2005:</strong> Aparecen los primeros plugins y temas</li>
+                <li><strong>2007:</strong> WordPress 2.0 introduce widgets</li>
+                <li><strong>2010:</strong> WordPress 3.0, menús personalizados y tipos de contenido personalizados</li>
+                <li><strong>2013:</strong> WordPress alcanza el 20% de cuota de mercado</li>
+                <li><strong>2018:</strong> WordPress 5.0 introduce Gutenberg (editor de bloques)</li>
+                <li><strong>2024:</strong> WordPress domina el 43% del mercado mundial</li>
+            </ul>
 
-  <div class="callout info">
-    <p><strong>Fun Fact:</strong> WordPress powers websites of major organizations such as The New Yorker, TechCrunch, BBC America, and even The White House (archived versions).</p>
-  </div>
+            <h3>Arquitectura de WordPress</h3>
+            <p>WordPress está construido sobre una arquitectura clásica de 3 capas:</p>
 
-  <h4>Activity</h4>
-  <ol>
-    <li>Research and compare the differences between WordPress.org and WordPress.com. Which one would you choose for a personal project? Justify your answer.</li>
-    <li>Make a list of five websites (school, business, blog, etc.) that you think were built using WordPress. Use browser tools or online detectors to confirm.</li>
-  </ol>
-    
-      <h3>2.2 Why Choose WordPress?</h3>
-      <p>
-        WordPress has become the go-to solution for building websites across all types of users — from beginners and small businesses to large corporations and developers. Its flexibility, simplicity, and wide range of features make it a powerful choice for any web project.
-      </p>
-    
-      <h4>Main Reasons to Choose WordPress</h4>
-      <ul>
-        <li><strong>Ease of Use:</strong> You don't need to know how to code to create and manage content. Its intuitive dashboard lets you add pages, media, and posts with just a few clicks.</li>
-        <li><strong>Highly Customizable:</strong> With thousands of free and premium themes and plugins, WordPress can be tailored to fit nearly any design or functionality requirement.</li>
-        <li><strong>Active Community:</strong> There’s an enormous global community offering support, tutorials, forums, and updates — making it easier to learn and solve problems quickly.</li>
-        <li><strong>SEO Friendly:</strong> WordPress generates clean, readable code and offers excellent SEO plugins that help boost your visibility in search engines.</li>
-        <li><strong>Scalability:</strong> From small blogs to high-traffic websites, WordPress can grow with your needs without requiring a platform change.</li>
-        <li><strong>Frequent Updates:</strong> Regular security patches and feature updates ensure the system stays modern, secure, and reliable.</li>
-        <li><strong>Mobile-Ready:</strong> Most themes are responsive and adapt to different screen sizes, providing a good experience on mobile devices.</li>
-        <li><strong>E-Commerce Ready:</strong> With plugins like <code>WooCommerce</code>, WordPress can become a powerful online store.</li>
-      </ul>
-    
-      <div class="callout tip">
-        <p><strong>Tip:</strong> Even large companies and media outlets use WordPress. It's not just for blogs — it's a full web development framework that can handle anything from portfolios to e-learning platforms.</p>
-      </div>
-    
-      <h4>Activity</h4>
-      <ol>
-        <li>Look up three popular websites built with WordPress and briefly describe what they use it for (e.g., blog, store, news).</li>
-        <li>Write a short paragraph explaining which feature of WordPress you find most useful and why you would recommend it to someone building their first website.</li>
-      </ol>
-    
-      <h3>2.3 Basic Installation Steps</h3>
-      <p>
-        WordPress is known for its ease of installation. Whether you're hosting your own website or using a managed platform, getting WordPress up and running can be done in a few minutes. Below are the common methods of installation, depending on your hosting environment.
-      </p>
-    
-      <h4>Option 1: One-Click Installation (Recommended for Beginners)</h4>
-      <p>
-        Many web hosting providers (like Bluehost, SiteGround, or Hostinger) offer a one-click installer from their control panels (e.g., cPanel or Plesk). This is the fastest and easiest way to get started with WordPress.
-      </p>
-      <ol>
-        <li>Log into your hosting control panel.</li>
-        <li>Find the “WordPress Installer” or “Softaculous App Installer.”</li>
-        <li>Choose your domain name.</li>
-        <li>Fill in your site title, admin username, password, and email.</li>
-        <li>Click “Install.”</li>
-      </ol>
-      <p><strong>Result:</strong> In a few seconds, your WordPress site will be live and ready to customize.</p>
-    
-      <h4>Option 2: Manual Installation (Recommended for Local Development or Custom Hosting)</h4>
-      <p>This method gives you more control and is ideal for local testing or advanced users:</p>
-      <ol>
-        <li>Download the latest version of WordPress from <a href="https://wordpress.org/download/" target="_blank">wordpress.org</a>.</li>
-        <li>Create a new database and user in your hosting panel (usually via phpMyAdmin).</li>
-        <li>Upload the WordPress files to your web server (typically to the <code>public_html</code> or <code>www</code> directory) via FTP or File Manager.</li>
-        <li>Access your domain to start the installation wizard.</li>
-        <li>Enter database information and site details.</li>
-        <li>Finish setup and log in to the WordPress admin dashboard.</li>
-      </ol>
-    
-      <h4>Option 3: Local Installation (For Testing and Development)</h4>
-      <p>
-        If you want to experiment with WordPress on your computer without publishing to the web, use a local server:
-      </p>
-      <ul>
-        <li><strong>XAMPP / MAMP / WAMP:</strong> Set up Apache, MySQL, and PHP on your machine.</li>
-        <li>Create a local database via phpMyAdmin.</li>
-        <li>Extract WordPress into your server root folder (e.g., <code>htdocs</code>).</li>
-        <li>Visit <code>localhost/yourfolder</code> to begin installation.</li>
-      </ul>
-    
-      <h4>Installation Requirements</h4>
-      <ul>
-        <li><strong>Server:</strong> Apache or Nginx</li>
-        <li><strong>PHP:</strong> Version 7.4 or greater</li>
-        <li><strong>Database:</strong> MySQL 5.7+ or MariaDB 10.4+</li>
-        <li><strong>HTTPS:</strong> Recommended for security</li>
-      </ul>
-    
-      <div class="callout tip">
-        <p>
-          <strong>Tip:</strong> Always keep your WordPress installation, themes, and plugins up to date. Choose a secure username and password during setup to prevent unauthorized access.
-        </p>
-      </div>
-    
-      <h4>Activity</h4>
-      <ol>
-        <li>Install WordPress locally using XAMPP or MAMP. Create a basic homepage with your name and one post.</li>
-        <li>Try both one-click installation and manual installation on a free web host (or simulate it). Compare the differences.</li>
-      </ol>
-    
-      <h3>2.4 Recommended Configuration Practices</h3>
-      <p>
-        Once WordPress is installed, it's essential to configure it properly to ensure your website is secure, optimized, and easy to manage. A few small decisions early on can make a big difference in the long-term performance and reliability of your site.
-      </p>
-    
-      <h4>Basic Settings</h4>
-      <ul>
-        <li>
-          <strong>Site Title and Tagline:</strong> Set these under <em>Settings → General</em>. They appear in the browser tab and are important for branding and SEO.
-        </li>
-        <li>
-          <strong>Permalink Structure:</strong> Go to <em>Settings → Permalinks</em> and choose “Post name” for cleaner, more readable URLs.
-        </li>
-        <li>
-          <strong>Time Zone and Language:</strong> Adjust these settings so your posts and logs reflect your local time and preferred language.
-        </li>
-      </ul>
-    
-      <h4>Security Best Practices</h4>
-      <ul>
-        <li><strong>Change the default "admin" username:</strong> Choose a custom admin name to prevent brute-force attacks.</li>
-        <li><strong>Use strong passwords:</strong> Especially for administrator accounts — and enable two-factor authentication if possible.</li>
-        <li><strong>Install a security plugin:</strong> Such as Wordfence or iThemes Security to monitor suspicious activity.</li>
-        <li><strong>Keep everything updated:</strong> Regularly update WordPress core, themes, and plugins to patch vulnerabilities.</li>
-      </ul>
-    
-      <h4>Performance Optimization</h4>
-      <ul>
-        <li><strong>Use a caching plugin:</strong> Like WP Super Cache or W3 Total Cache to reduce page load times.</li>
-        <li><strong>Install only essential plugins:</strong> Too many plugins can slow down your site or cause conflicts.</li>
-        <li><strong>Optimize images:</strong> Compress images using plugins like Smush or TinyPNG to save bandwidth.</li>
-        <li><strong>Choose a fast and lightweight theme:</strong> Avoid heavy themes that load unnecessary scripts or features.</li>
-      </ul>
-    
-      <h4>Backup and Recovery</h4>
-      <ul>
-        <li><strong>Set up automatic backups:</strong> Use plugins like UpdraftPlus to regularly save your site files and database.</li>
-        <li><strong>Store backups off-site:</strong> Save backups to external services like Google Drive or Dropbox to protect against server failure.</li>
-        <li><strong>Test your restore process:</strong> Ensure you know how to recover your site from a backup in case of emergency.</li>
-      </ul>
-    
-      <h4>Optional Enhancements</h4>
-      <ul>
-        <li><strong>Install an SEO plugin:</strong> Such as Yoast SEO or Rank Math to help optimize content for search engines.</li>
-        <li><strong>Add Google Analytics:</strong> Track visitor behavior to improve your site's performance and content.</li>
-        <li><strong>Create a child theme:</strong> If you plan to customize your theme's code, use a child theme to avoid losing changes after updates.</li>
-      </ul>
-    
-      <div class="callout tip">
-        <p><strong>Tip:</strong> After installation, it's a good idea to create a checklist of tasks to complete before launching your website. A well-configured WordPress site will save you time, boost security, and improve user experience.</p>
-      </div>
-    
-      <h4>Activity</h4>
-      <ol>
-        <li>Configure a local WordPress installation by adjusting basic settings (title, permalink structure, timezone).</li>
-        <li>Install one plugin for security, one for optimization, and one for backup — and explain the role of each.</li>
-      </ol>
-    
-      <h3>2.5 Activities for Students</h3>
-      <ol>
-        <li>Install WordPress locally (e.g., via MAMP, XAMPP) and create a basic blog or portfolio.</li>
-        <li>Activate a theme, add sample content, and install a plugin (e.g., SEO or caching).</li>
-        <li>Compare WordPress.com and WordPress.org — list pros and cons of each.</li>
-      </ol>
-    </section>
+            <div class="demo">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Capa</th>
+                        <th>Tecnología</th>
+                        <th>Descripción</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Frontend (Presentación)</strong></td>
+                        <td>HTML, CSS, JavaScript</td>
+                        <td>Lo que ven los visitantes del sitio web</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Backend (Lógica)</strong></td>
+                        <td>PHP</td>
+                        <td>Core de WordPress, procesa peticiones, gestiona contenidos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Base de Datos (Persistencia)</strong></td>
+                        <td>MySQL / MariaDB</td>
+                        <td>Almacena contenidos, configuración, usuarios, etc.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Estructura de archivos de WordPress</h3>
+            <pre><code>wordpress/
+├── wp-admin/           # Panel de administración
+├── wp-content/         # Contenido personalizable
+│   ├── plugins/        # Plugins instalados
+│   ├── themes/         # Temas instalados
+│   ├── uploads/        # Archivos subidos (imágenes, etc.)
+│   └── languages/      # Traducciones
+├── wp-includes/        # Librerías core de WordPress
+├── index.php           # Punto de entrada principal
+├── wp-config.php       # Configuración (BD, seguridad, etc.)
+└── .htaccess           # Configuración servidor Apache</code></pre>
+
+            <h3>El ciclo de vida de una petición en WordPress</h3>
+            <ol>
+                <li>El navegador solicita una URL (ej: <code>example.com/blog/mi-articulo</code>)</li>
+                <li><strong>index.php</strong> recibe la petición</li>
+                <li>Se carga <strong>wp-config.php</strong> (configuración de BD)</li>
+                <li>Se conecta a la <strong>base de datos MySQL</strong></li>
+                <li>WordPress determina qué contenido mostrar según la URL</li>
+                <li>Se carga el <strong>tema activo</strong> (plantilla correspondiente)</li>
+                <li>Se ejecutan los <strong>plugins</strong> (filtros, acciones)</li>
+                <li>Se genera el <strong>HTML final</strong></li>
+                <li>Se envía la respuesta al navegador</li>
+            </ol>
+
+            <div class="callout info">
+                <strong>💡 Importante:</strong> WordPress NO genera HTML estático. Cada vez que alguien visita
+                una página, WordPress consulta la base de datos, ejecuta código PHP, y genera el HTML dinámicamente.
+                Por eso es importante usar <strong>caché</strong> para mejorar el rendimiento.
+            </div>
+
+            <h3>WordPress.org vs WordPress.com</h3>
+            <p>Es importante distinguir entre dos versiones de WordPress:</p>
+
+            <div class="demo">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>WordPress.org (self-hosted)</th>
+                        <th>WordPress.com (SaaS)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Tipo</strong></td>
+                        <td>Software descargable gratis</td>
+                        <td>Plataforma de hosting gestionada</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coste</strong></td>
+                        <td>Gratis (pagas hosting aparte)</td>
+                        <td>Gratis básico, planes desde $4/mes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hosting</strong></td>
+                        <td>Tú eliges dónde alojarlo</td>
+                        <td>Hosting incluido en WordPress.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Control</strong></td>
+                        <td>Control total (código, BD, todo)</td>
+                        <td>Limitado (según plan de pago)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Plugins</strong></td>
+                        <td>Instala cualquier plugin</td>
+                        <td>Solo en planes Business+ ($25/mes)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Temas</strong></td>
+                        <td>Instala cualquier tema</td>
+                        <td>Solo temas de WordPress.com (limitados)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dominio</strong></td>
+                        <td>Tu propio dominio</td>
+                        <td>Subdominio .wordpress.com (gratis) o dominio propio (pago)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mejor para...</strong></td>
+                        <td>Proyectos serios, empresas, aprendizaje</td>
+                        <td>Blogs personales sencillos</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout warn">
+                <strong>⚠️ En este curso usamos WordPress.org (self-hosted)</strong>, que nos da control total
+                y nos permite aprender cómo funciona realmente WordPress. WordPress.com es una plataforma comercial
+                limitada que no nos permite experimentar libremente.
+            </div>
+
+            <div class="media-box">
+                <img src="img/03_wordpress_arquitectura.jpeg" alt="Diagrama de la arquitectura de WordPress mostrando frontend, backend y base de datos">
+                <p class="media-caption">Figura 3: Arquitectura de WordPress (3 capas)</p>
+            </div>
+        </section>
+
+        <!-- ============ DOCKER: CONCEPTOS FUNDAMENTALES ============ -->
+        <section id="docker-conceptos">
+            <h2>Docker: Conceptos Fundamentales</h2>
+
+            <p>
+                Antes de instalar WordPress, es fundamental entender <strong>qué es Docker</strong> y
+                <strong>por qué lo usamos</strong> para crear entornos de desarrollo profesionales.
+            </p>
+
+            <!-- ¿Qué es Docker? -->
+            <section id="que-es-docker">
+                <h3>¿Qué es Docker?</h3>
+
+                <p>
+                    <strong>Docker</strong> es una plataforma de código abierto que permite crear, desplegar y ejecutar
+                    aplicaciones en <strong>contenedores</strong>. Un contenedor es un entorno aislado que incluye
+                    todo lo necesario para ejecutar una aplicación: código, librerías, dependencias, configuración, etc.
+                </p>
+
+                <h4>Analogía: Contenedores de transporte</h4>
+                <p>
+                    Imagina los contenedores de los barcos de carga. Cada contenedor:
+                </p>
+                <ul>
+                    <li>Es <strong>estandarizado</strong> (mismo tamaño, mismas interfaces)</li>
+                    <li>Contiene <strong>todo lo necesario</strong> dentro (mercancía empaquetada)</li>
+                    <li>Es <strong>portable</strong> (puede ir en barco, tren o camión)</li>
+                    <li>Está <strong>aislado</strong> (lo que hay dentro no afecta a otros contenedores)</li>
+                </ul>
+
+                <p>
+                    Los contenedores Docker funcionan igual: empaquetan una aplicación con todo lo que necesita,
+                    y pueden ejecutarse en cualquier máquina que tenga Docker, sin importar el sistema operativo.
+                </p>
+
+                <h4>Problemas que resuelve Docker</h4>
+                <div class="demo">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Problema tradicional</th>
+                            <th>Solución con Docker</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>"En mi máquina funciona, en la tuya no"</td>
+                            <td>El contenedor funciona igual en todas las máquinas</td>
+                        </tr>
+                        <tr>
+                            <td>Instalación compleja (Apache, PHP, MySQL...)</td>
+                            <td>Un solo comando levanta todo el entorno</td>
+                        </tr>
+                        <tr>
+                            <td>Conflictos entre versiones (PHP 7 vs PHP 8)</td>
+                            <td>Cada proyecto en su contenedor con su versión</td>
+                        </tr>
+                        <tr>
+                            <td>Limpiar el sistema tras terminar proyecto</td>
+                            <td>Borras el contenedor y listo, nada queda instalado</td>
+                        </tr>
+                        <tr>
+                            <td>Entornos diferentes: desarrollo, test, producción</td>
+                            <td>El mismo contenedor en todos los entornos</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="media-box">
+                    <img src="img/04_docker_concepto.jpeg" alt="Diagrama conceptual de Docker mostrando contenedores aislados sobre el motor Docker">
+                    <p class="media-caption">Figura 4: Concepto de Docker - Contenedores aislados</p>
+                </div>
+            </section>
+
+            <!-- Contenedores vs Máquinas Virtuales -->
+            <section id="contenedores-vs-vm">
+                <h3>Contenedores vs Máquinas Virtuales</h3>
+
+                <p>
+                    Aunque ambos permiten aislar aplicaciones, funcionan de forma MUY diferente:
+                </p>
+
+                <h4>Máquinas Virtuales (VMs)</h4>
+                <ul>
+                    <li>Virtualizan <strong>hardware completo</strong></li>
+                    <li>Cada VM incluye un <strong>Sistema Operativo completo</strong> (Windows, Linux...)</li>
+                    <li>Requieren un <strong>Hypervisor</strong> (VirtualBox, VMware...)</li>
+                    <li>Son <strong>pesadas</strong>: varios GB por VM</li>
+                    <li>Tardan <strong>minutos en arrancar</strong></li>
+                    <li>Consumen <strong>muchos recursos</strong> (RAM, CPU, disco)</li>
+                </ul>
+
+                <h4>Contenedores Docker</h4>
+                <ul>
+                    <li>Virtualizan solo el <strong>espacio de usuario</strong> (aplicaciones)</li>
+                    <li>Comparten el <strong>kernel del SO host</strong></li>
+                    <li>Requieren el <strong>Docker Engine</strong></li>
+                    <li>Son <strong>ligeros</strong>: pocos MB por contenedor</li>
+                    <li>Arrancan en <strong>segundos</strong></li>
+                    <li>Consumen <strong>pocos recursos</strong></li>
+                </ul>
+
+                <div class="demo">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Máquina Virtual</th>
+                            <th>Contenedor Docker</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td><strong>Tamaño</strong></td>
+                            <td>GB (incluye SO completo)</td>
+                            <td>MB (solo aplicación)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tiempo de inicio</strong></td>
+                            <td>Minutos</td>
+                            <td>Segundos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rendimiento</strong></td>
+                            <td>Sobrecarga por virtualización</td>
+                            <td>Casi nativo (sin virtualización)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aislamiento</strong></td>
+                            <td>Completo (SO independiente)</td>
+                            <td>Proceso aislado (mismo kernel)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Densidad</strong></td>
+                            <td>Pocas VMs por host</td>
+                            <td>Cientos de contenedores por host</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portabilidad</strong></td>
+                            <td>Media (archivos grandes)</td>
+                            <td>Alta (archivos pequeños)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mejor para...</strong></td>
+                            <td>Diferentes SO, seguridad extrema</td>
+                            <td>Microservicios, desarrollo, CI/CD</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout tip">
+                    <strong>💡 Analogía:</strong> Si una VM es como tener una <strong>casa completa</strong>
+                    (con sus propios cimientos, paredes, instalaciones...), un contenedor es como tener un
+                    <strong>apartamento en un edificio</strong> (comparten estructura, pero cada uno es independiente).
+                </div>
+
+                <div class="media-box">
+                    <img src="img/05_docker_vs_vm.jpeg" alt="Comparación visual entre arquitectura de VMs y contenedores Docker">
+                    <p class="media-caption">Figura 5: Máquinas Virtuales vs Contenedores Docker</p>
+                </div>
+            </section>
+
+            <!-- Imágenes y Contenedores -->
+            <section id="imagenes-contenedores">
+                <h3>Imágenes y Contenedores</h3>
+
+                <p>
+                    Dos conceptos fundamentales que debes entender:
+                </p>
+
+                <h4>Imagen Docker (Image)</h4>
+                <p>
+                    Una <strong>imagen</strong> es una <strong>plantilla de solo lectura</strong> que contiene:
+                </p>
+                <ul>
+                    <li>Sistema operativo base (normalmente Linux ligero: Alpine, Debian, Ubuntu...)</li>
+                    <li>Aplicación instalada (WordPress, MySQL, Nginx...)</li>
+                    <li>Dependencias necesarias (PHP, extensiones, librerías...)</li>
+                    <li>Configuración inicial</li>
+                    <li>Instrucciones de cómo ejecutarla</li>
+                </ul>
+
+                <p>
+                    Las imágenes se descargan de <strong>Docker Hub</strong> (repositorio público de imágenes)
+                    o se crean con un <code>Dockerfile</code>.
+                </p>
+
+                <h4>Contenedor Docker (Container)</h4>
+                <p>
+                    Un <strong>contenedor</strong> es una <strong>instancia en ejecución</strong> de una imagen.
+                    Es la imagen "viva", ejecutándose como un proceso.
+                </p>
+
+                <h4>Analogía: Clase e instancia (Programación Orientada a Objetos)</h4>
+                <ul>
+                    <li><strong>Imagen = Clase</strong> (plantilla, molde, definición)</li>
+                    <li><strong>Contenedor = Objeto/Instancia</strong> (creada a partir de la clase, ejecutándose en memoria)</li>
+                </ul>
+
+                <p>
+                    De una misma imagen puedes crear <strong>múltiples contenedores</strong>. Por ejemplo,
+                    de la imagen <code>mysql:8.0</code> puedes crear 10 contenedores MySQL diferentes, cada uno
+                    con su propia base de datos independiente.
+                </p>
+
+                <h4>Ciclo de vida: Imagen → Contenedor</h4>
+                <pre><code># 1. Descargar imagen de Docker Hub
+docker pull wordpress:latest
+
+# 2. Crear y ejecutar contenedor a partir de la imagen
+docker run -d --name mi-wordpress wordpress:latest
+
+# 3. Listar contenedores en ejecución
+docker ps
+
+# 4. Parar contenedor
+docker stop mi-wordpress
+
+# 5. Eliminar contenedor
+docker rm mi-wordpress
+
+# La imagen sigue existiendo, puedes crear otro contenedor
+docker run -d --name nuevo-wordpress wordpress:latest</code></pre>
+
+                <div class="callout info">
+                    <strong>📌 Importante:</strong> Los contenedores son <strong>efímeros</strong> por diseño.
+                    Si borras un contenedor, pierdes todos los cambios que se hicieron dentro de él.
+                    Por eso usamos <strong>volúmenes</strong> (ver siguiente sección) para persistir datos.
+                </div>
+
+                <div class="media-box">
+                    <img src="img/06_imagen_vs_contenedor.jpeg" alt="Diagrama mostrando la relación entre imagen Docker y contenedor">
+                    <p class="media-caption">Figura 6: Relación entre Imagen y Contenedor</p>
+                </div>
+            </section>
+
+            <!-- Docker Compose -->
+            <section id="docker-compose">
+                <h3>Docker Compose</h3>
+
+                <p>
+                    <strong>Docker Compose</strong> es una herramienta que permite definir y ejecutar
+                    <strong>aplicaciones multi-contenedor</strong> de forma sencilla.
+                </p>
+
+                <h4>¿Por qué necesitamos Docker Compose?</h4>
+                <p>
+                    WordPress necesita <strong>al menos 2 contenedores</strong> para funcionar:
+                </p>
+                <ul>
+                    <li><strong>Contenedor 1:</strong> WordPress (PHP + Apache)</li>
+                    <li><strong>Contenedor 2:</strong> MySQL (base de datos)</li>
+                </ul>
+
+                <p>
+                    Podríamos crear ambos contenedores manualmente con comandos <code>docker run</code>,
+                    pero tendríamos que:
+                </p>
+                <ul>
+                    <li>Escribir comandos largos y complejos</li>
+                    <li>Recordar todos los parámetros (puertos, variables, red...)</li>
+                    <li>Crear la red manualmente para que se comuniquen</li>
+                    <li>Levantar los contenedores en el orden correcto</li>
+                    <li>Repetir todo cada vez que queramos arrancar el proyecto</li>
+                </ul>
+
+                <p>
+                    <strong>Docker Compose</strong> resuelve esto con un archivo YAML (<code>docker-compose.yml</code>)
+                    donde defines todos los servicios, y con <strong>un solo comando</strong> levantas todo.
+                </p>
+
+                <h4>Estructura de docker-compose.yml</h4>
+                <pre><code>version: '3.8'
+
+services:
+  # Servicio 1: Base de datos
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: wordpress
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # Servicio 2: WordPress
+  wordpress:
+    image: wordpress:latest
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+
+volumes:
+  db_data:
+  wp_data:</code></pre>
+
+                <h4>Comandos básicos de Docker Compose</h4>
+                <pre><code># Levantar todos los servicios (en segundo plano con -d)
+docker-compose up -d
+
+# Ver estado de los servicios
+docker-compose ps
+
+# Ver logs de todos los servicios
+docker-compose logs
+
+# Ver logs de un servicio específico
+docker-compose logs wordpress
+
+# Parar todos los servicios (sin borrar contenedores)
+docker-compose stop
+
+# Parar y eliminar contenedores (mantiene volúmenes)
+docker-compose down
+
+# Parar, eliminar contenedores Y volúmenes (⚠️ pierdes datos)
+docker-compose down -v</code></pre>
+
+                <div class="callout warn">
+                    <strong>⚠️ Cuidado con <code>docker-compose down -v</code>:</strong> Este comando elimina
+                    también los volúmenes, por lo que <strong>perderás toda la base de datos y archivos de WordPress</strong>.
+                    Úsalo solo si quieres resetear completamente el proyecto.
+                </div>
+
+                <div class="media-box">
+                    <img src="img/07_docker_compose_arquitectura.jpeg" alt="Diagrama mostrando los servicios definidos en docker-compose.yml">
+                    <p class="media-caption">Figura 7: Arquitectura multi-contenedor con Docker Compose</p>
+                </div>
+            </section>
+
+            <!-- Volúmenes -->
+            <section id="volumenes">
+                <h3>Volúmenes (Persistencia de Datos)</h3>
+
+                <p>
+                    Como dijimos antes, los contenedores son <strong>efímeros</strong>: si los borras,
+                    pierdes todo lo que había dentro. Pero... ¿qué pasa con los datos importantes
+                    (base de datos, archivos subidos a WordPress)?
+                </p>
+
+                <p>
+                    Aquí es donde entran los <strong>volúmenes</strong>.
+                </p>
+
+                <h4>¿Qué es un volumen?</h4>
+                <p>
+                    Un <strong>volumen</strong> es un espacio de almacenamiento <strong>persistente</strong>
+                    gestionado por Docker que existe fuera del ciclo de vida del contenedor.
+                </p>
+
+                <h4>Tipos de montaje de datos</h4>
+                <div class="demo">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Ruta</th>
+                            <th>Uso</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td><strong>Volumen</strong></td>
+                            <td>Almacenamiento gestionado por Docker</td>
+                            <td><code>/var/lib/docker/volumes/</code></td>
+                            <td>Bases de datos, archivos importantes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bind mount</strong></td>
+                            <td>Carpeta del host montada en contenedor</td>
+                            <td>Ruta absoluta (ej: <code>/home/user/proyecto</code>)</td>
+                            <td>Código fuente, desarrollo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>tmpfs mount</strong></td>
+                            <td>Almacenamiento temporal en RAM</td>
+                            <td>Solo en memoria</td>
+                            <td>Datos sensibles temporales</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>¿Por qué usar volúmenes?</h4>
+                <ul>
+                    <li><strong>Persistencia:</strong> Los datos sobreviven aunque borres el contenedor</li>
+                    <li><strong>Compartir datos:</strong> Varios contenedores pueden acceder al mismo volumen</li>
+                    <li><strong>Backups:</strong> Puedes hacer copias de seguridad de volúmenes fácilmente</li>
+                    <li><strong>Rendimiento:</strong> Mejor rendimiento que bind mounts en algunos casos</li>
+                </ul>
+
+                <h4>Ejemplo: WordPress sin volúmenes (MAL ❌)</h4>
+                <pre><code># Sin volúmenes
+docker run -d wordpress:latest
+
+# Si borras el contenedor:
+docker rm -f [contenedor]
+
+# ❌ PIERDES:
+# - Toda la configuración de WordPress
+# - Todos los posts, páginas, comentarios
+# - Todos los archivos subidos (imágenes, etc.)</code></pre>
+
+                <h4>Ejemplo: WordPress con volúmenes (BIEN ✅)</h4>
+                <pre><code>services:
+  wordpress:
+    image: wordpress:latest
+    volumes:
+      - wp_data:/var/www/html  # ✅ Datos persistentes
+
+volumes:
+  wp_data:  # Docker crea y gestiona este volumen
+
+# Si borras el contenedor:
+docker-compose down
+
+# Y vuelves a crearlo:
+docker-compose up -d
+
+# ✅ CONSERVAS:
+# - Configuración de WordPress
+# - Posts, páginas, comentarios
+# - Archivos subidos</code></pre>
+
+                <h4>Gestión de volúmenes</h4>
+                <pre><code># Listar todos los volúmenes
+docker volume ls
+
+# Inspeccionar un volumen (ver dónde está en disco)
+docker volume inspect [nombre_volumen]
+
+# Crear un volumen manualmente
+docker volume create mi_volumen
+
+# Eliminar un volumen (⚠️ elimina los datos)
+docker volume rm [nombre_volumen]
+
+# Eliminar volúmenes huérfanos (no usados por ningún contenedor)
+docker volume prune</code></pre>
+
+                <div class="callout tip">
+                    <strong>💡 Regla de oro:</strong> Cualquier dato que quieras conservar debe estar en un
+                    <strong>volumen</strong>, nunca dentro del contenedor sin más.
+                </div>
+
+                <div class="media-box">
+                    <img src="img/08_docker_volumenes.jpeg" alt="Diagrama mostrando cómo los volúmenes persisten datos fuera del contenedor">
+                    <p class="media-caption">Figura 8: Volúmenes Docker - Persistencia de datos</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============ INSTALACIÓN DE WORDPRESS CON DOCKER ============ -->
+        <section id="instalacion-wordpress">
+            <h2>Instalación de WordPress con Docker</h2>
+
+            <p>
+                Ahora que entendemos los conceptos de Docker, vamos a instalar WordPress paso a paso
+                usando Docker Compose. Este proceso crea un entorno profesional, aislado y fácilmente
+                replicable.
+            </p>
+
+            <!-- Instalar Docker -->
+            <section id="instalar-docker">
+                <p>
+                    Docker Desktop es la aplicación oficial de Docker que incluye:
+                </p>
+                <ul>
+                    <li><strong>Docker Engine:</strong> Motor de contenedores</li>
+                    <li><strong>Docker Compose:</strong> Orquestación multi-contenedor</li>
+                    <li><strong>Interfaz gráfica:</strong> Para gestionar contenedores visualmente</li>
+                    <li><strong>Kubernetes (opcional):</strong> Para orquestación avanzada</li>
+                </ul>
+
+                <div class="media-box">
+                    <img src="img/13_docker_desktop_interfaz.jpeg" alt="Interfaz gráfica de Docker Desktop mostrando contenedores e imágenes">
+                    <p class="media-caption">Figura 13: Interfaz gráfica de Docker Desktop</p>
+                </div>
+
+                <div class="callout warn">
+                    <strong>⚠️ Requisitos del sistema:</strong>
+                    <ul>
+                        <li><strong>Windows:</strong> Windows 10/11 Pro, Enterprise o Education (64-bit). Home Edition requiere WSL 2.</li>
+                        <li><strong>macOS:</strong> macOS 11 Big Sur o superior</li>
+                        <li><strong>RAM:</strong> Mínimo 4GB (recomendado 8GB)</li>
+                        <li><strong>Virtualización:</strong> Debe estar habilitada en la BIOS</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Estructura del Proyecto -->
+            <section id="estructura-proyecto">
+                <h3>Paso 2: Crear Estructura del Proyecto</h3>
+
+                <p>
+                    Vamos a crear una carpeta para nuestro proyecto WordPress con Docker.
+                </p>
+
+                <h4>Crear directorio del proyecto</h4>
+                <pre><code># En Windows (PowerShell o CMD):
+cd Desktop
+mkdir wordpress-proyecto
+cd wordpress-proyecto
+
+# En macOS/Linux (Terminal):
+cd ~/Desktop
+mkdir wordpress-proyecto
+cd wordpress-proyecto
+
+# Verificar que estás en la carpeta correcta
+pwd  # (macOS/Linux)
+cd   # (Windows)</code></pre>
+
+
+
+                <p>
+                    La estructura final que vamos a crear será:
+                </p>
+                <pre><code>wordpress-proyecto/
+├── docker-compose.yml     # Definición de servicios
+├── .env                   # Variables de entorno (opcional)
+└── README.md              # Documentación del proyecto (opcional)</code></pre>
+
+                <div class="callout info">
+                    <strong>📌 Buena práctica:</strong> Mantén cada proyecto de WordPress en su propia carpeta,
+                    con su propio <code>docker-compose.yml</code>. Así puedes tener múltiples proyectos WordPress
+                    en paralelo sin que se interfieran.
+                </div>
+            </section>
+
+            <!-- Crear docker-compose.yml -->
+            <section id="docker-compose-yml">
+                <h3>Paso 3: Crear docker-compose.yml</h3>
+
+                <p>
+                    Ahora vamos a crear el archivo <code>docker-compose.yml</code> que define toda la
+                    infraestructura de nuestro WordPress.
+                </p>
+
+                <h4>Crear el archivo</h4>
+                <p>
+                    Abre tu editor de texto favorito (Visual Studio Code, Sublime Text, Notepad++, nano, vim...)
+                    y crea un archivo llamado exactamente <code>docker-compose.yml</code> en la carpeta
+                    <code>wordpress-proyecto</code>.
+                </p>
+
+                <h4>Contenido del archivo (versión completa con comentarios)</h4>
+                <pre><code># Versión de sintaxis de Docker Compose
+version: '3.8'
+
+# Definición de servicios (contenedores)
+services:
+
+  # ==== SERVICIO 1: BASE DE DATOS MySQL ====
+  db:
+    # Imagen oficial de MySQL versión 8.0
+    image: mysql:8.0
+
+    # Nombre personalizado del contenedor (opcional pero recomendado)
+    container_name: wordpress_db
+
+    # Política de reinicio: siempre reiniciar si se detiene
+    restart: always
+
+    # Variables de entorno para configurar MySQL
+    environment:
+      # Contraseña del usuario root de MySQL
+      MYSQL_ROOT_PASSWORD: rootpassword123
+
+      # Nombre de la base de datos que se creará automáticamente
+      MYSQL_DATABASE: wordpress
+
+      # Usuario de MySQL (no root, para WordPress)
+      MYSQL_USER: wpuser
+
+      # Contraseña del usuario wpuser
+      MYSQL_PASSWORD: wppassword123
+
+    # Volumen para persistir datos de la base de datos
+    volumes:
+      # db_data es el nombre del volumen (definido abajo)
+      # /var/lib/mysql es donde MySQL guarda los datos dentro del contenedor
+      - db_data:/var/lib/mysql
+
+    # Red interna para comunicación entre contenedores
+    networks:
+      - wordpress_network
+
+  # ==== SERVICIO 2: WORDPRESS ====
+  wordpress:
+    # Imagen oficial de WordPress (última versión)
+    image: wordpress:latest
+
+    # Nombre personalizado del contenedor
+    container_name: wordpress_web
+
+    # Política de reinicio
+    restart: always
+
+    # Este servicio depende del servicio 'db'
+    # Docker Compose arrancará primero 'db' y luego 'wordpress'
+    depends_on:
+      - db
+
+    # Mapeo de puertos: puerto_host:puerto_contenedor
+    # Accederás a WordPress en http://localhost:8080
+    ports:
+      - "8080:80"
+
+    # Variables de entorno para configurar WordPress
+    environment:
+      # Host de la base de datos: 'db' es el nombre del servicio MySQL
+      # Docker Compose crea automáticamente una entrada DNS para 'db'
+      WORDPRESS_DB_HOST: db:3306
+
+      # Nombre de la base de datos (debe coincidir con MYSQL_DATABASE)
+      WORDPRESS_DB_NAME: wordpress
+
+      # Usuario de la base de datos (debe coincidir con MYSQL_USER)
+      WORDPRESS_DB_USER: wpuser
+
+      # Contraseña del usuario (debe coincidir con MYSQL_PASSWORD)
+      WORDPRESS_DB_PASSWORD: wppassword123
+
+    # Volumen para persistir archivos de WordPress
+    volumes:
+      # wp_data es el nombre del volumen
+      # /var/www/html es donde WordPress guarda sus archivos dentro del contenedor
+      - wp_data:/var/www/html
+
+    # Red interna
+    networks:
+      - wordpress_network
+
+  # ==== SERVICIO 3 (OPCIONAL): phpMyAdmin ====
+  # Interfaz web para gestionar la base de datos MySQL
+  phpmyadmin:
+    # Imagen oficial de phpMyAdmin
+    image: phpmyadmin:latest
+
+    # Nombre del contenedor
+    container_name: wordpress_phpmyadmin
+
+    # Política de reinicio
+    restart: always
+
+    # Depende del servicio de base de datos
+    depends_on:
+      - db
+
+    # Mapeo de puertos
+    # Accederás a phpMyAdmin en http://localhost:8081
+    ports:
+      - "8081:80"
+
+    # Variables de entorno para phpMyAdmin
+    environment:
+      # Host de MySQL (nombre del servicio)
+      PMA_HOST: db
+
+      # Puerto de MySQL
+      PMA_PORT: 3306
+
+      # (Opcional) Configurar usuario por defecto
+      PMA_USER: wpuser
+      PMA_PASSWORD: wppassword123
+
+    # Red interna
+    networks:
+      - wordpress_network
+
+# ==== DEFINICIÓN DE VOLÚMENES ====
+# Docker crea y gestiona estos volúmenes automáticamente
+volumes:
+  # Volumen para datos de MySQL
+  db_data:
+
+  # Volumen para archivos de WordPress
+  wp_data:
+
+# ==== DEFINICIÓN DE REDES ====
+# Red interna para que los contenedores se comuniquen entre sí
+networks:
+  wordpress_network:
+    driver: bridge</code></pre>
+
+
+                <h4>Explicación detallada de cada sección</h4>
+
+                <h5>1. Servicio MySQL (<code>db</code>)</h5>
+                <ul>
+                    <li><strong>Imagen:</strong> <code>mysql:8.0</code> - MySQL versión 8.0 oficial</li>
+                    <li><strong>Variables de entorno:</strong> Configuran la BD que se creará al arrancar
+                        <ul>
+                            <li><code>MYSQL_ROOT_PASSWORD:</code> Contraseña del superusuario root</li>
+                            <li><code>MYSQL_DATABASE:</code> Nombre de la BD (WordPress la usará)</li>
+                            <li><code>MYSQL_USER:</code> Usuario con permisos sobre esa BD</li>
+                            <li><code>MYSQL_PASSWORD:</code> Contraseña de ese usuario</li>
+                        </ul>
+                    </li>
+                    <li><strong>Volumen:</strong> <code>db_data:/var/lib/mysql</code>
+                        <ul>
+                            <li>Persiste todos los datos de MySQL (tablas, configuración...)</li>
+                            <li>Si borras el contenedor, los datos NO se pierden</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h5>2. Servicio WordPress (<code>wordpress</code>)</h5>
+                <ul>
+                    <li><strong>Imagen:</strong> <code>wordpress:latest</code> - Última versión de WordPress</li>
+                    <li><strong>depends_on:</strong> Arranca después de que <code>db</code> esté listo</li>
+                    <li><strong>Puertos:</strong> <code>8080:80</code>
+                        <ul>
+                            <li>Puerto 80 del contenedor (donde Apache escucha)</li>
+                            <li>Mapeado al puerto 8080 de tu máquina</li>
+                            <li>Accedes en <code>http://localhost:8080</code></li>
+                        </ul>
+                    </li>
+                    <li><strong>Variables de entorno:</strong> Configuran la conexión a MySQL
+                        <ul>
+                            <li><code>WORDPRESS_DB_HOST: db:3306</code> - "db" se resuelve automáticamente a la IP del contenedor MySQL</li>
+                            <li>Resto de variables: credenciales de MySQL (deben coincidir)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Volumen:</strong> <code>wp_data:/var/www/html</code>
+                        <ul>
+                            <li>Persiste archivos de WordPress (temas, plugins, uploads...)</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h5>3. Servicio phpMyAdmin (OPCIONAL)</h5>
+                <ul>
+                    <li><strong>Imagen:</strong> <code>phpmyadmin:latest</code></li>
+                    <li><strong>Puertos:</strong> <code>8081:80</code> - Accedes en <code>http://localhost:8081</code></li>
+                    <li><strong>Función:</strong> Interfaz web para gestionar MySQL (ver tablas, hacer consultas SQL, importar/exportar...)</li>
+                    <li><strong>Puedes eliminarlo</strong> si no lo necesitas (no es obligatorio)</li>
+                </ul>
+
+                <div class="callout tip">
+                    <strong>💡 Personalización:</strong> Puedes cambiar:
+                    <ul>
+                        <li><strong>Contraseñas:</strong> Cambia <code>rootpassword123</code> y <code>wppassword123</code> por contraseñas más seguras</li>
+                        <li><strong>Puertos:</strong> Si el 8080 está ocupado, usa otro (ej: <code>9000:80</code>)</li>
+                        <li><strong>Versión MySQL:</strong> Puedes usar <code>mysql:5.7</code> o <code>mariadb:10.6</code></li>
+                    </ul>
+                </div>
+
+                <div class="callout warn">
+                    <strong>⚠️ IMPORTANTE - Sintaxis YAML:</strong>
+                    <ul>
+                        <li>YAML es muy estricto con la <strong>indentación</strong> (espacios, NO tabs)</li>
+                        <li>Usa <strong>2 espacios</strong> por nivel de indentación</li>
+                        <li>Los <strong>dos puntos (:)</strong> deben tener un espacio después</li>
+                        <li>Respeta las mayúsculas/minúsculas exactamente</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Levantar los Servicios -->
+            <section id="levantar-servicios">
+                <h3>Paso 4: Levantar los Servicios</h3>
+
+                <p>
+                    Ahora que tenemos el <code>docker-compose.yml</code> listo, vamos a levantar toda la infraestructura.
+                </p>
+
+                <h4>Ejecutar Docker Compose</h4>
+                <pre><code># Asegúrate de estar en el directorio wordpress-proyecto
+cd wordpress-proyecto
+
+# Levantar todos los servicios en segundo plano (-d = detached)
+docker-compose up -d
+
+# Salida esperada:
+# Creating network "wordpress-proyecto_wordpress_network" with driver "bridge"
+# Creating volume "wordpress-proyecto_db_data" with default driver
+# Creating volume "wordpress-proyecto_wp_data" with default driver
+# Pulling db (mysql:8.0)...
+# Pulling wordpress (wordpress:latest)...
+# Pulling phpmyadmin (phpmyadmin:latest)...
+# Creating wordpress_db ... done
+# Creating wordpress_phpmyadmin ... done
+# Creating wordpress_web ... done</code></pre>
+
+                <div class="media-box">
+                    <img src="img/16_docker_compose_up.jpeg" alt="Terminal mostrando la ejecución de docker-compose up -d">
+                    <p class="media-caption">Figura 16: Ejecución de docker-compose up -d</p>
+                </div>
+
+                <h4>¿Qué está pasando?</h4>
+                <ol>
+                    <li><strong>Descarga de imágenes:</strong> Docker descarga las imágenes de Docker Hub si no las tienes
+                        <ul>
+                            <li><code>mysql:8.0</code> (~150 MB)</li>
+                            <li><code>wordpress:latest</code> (~500 MB)</li>
+                            <li><code>phpmyadmin:latest</code> (~150 MB)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Creación de red:</strong> Crea la red <code>wordpress_network</code></li>
+                    <li><strong>Creación de volúmenes:</strong> Crea <code>db_data</code> y <code>wp_data</code></li>
+                    <li><strong>Creación de contenedores:</strong> Crea y arranca los 3 contenedores</li>
+                </ol>
+
+                <h4>Verificar que todo funciona</h4>
+                <pre><code># Ver contenedores en ejecución
+docker-compose ps
+
+# Salida esperada:
+#          Name                        Command               State          Ports
+# ---------------------------------------------------------------------------------------
+# wordpress_db          docker-entrypoint.sh mysqld      Up      3306/tcp, 33060/tcp
+# wordpress_phpmyadmin  /docker-entrypoint.sh apac ...   Up      0.0.0.0:8081->80/tcp
+# wordpress_web         docker-entrypoint.sh apach ...   Up      0.0.0.0:8080->80/tcp</code></pre>
+
+                <div class="media-box">
+                    <img src="img/17_docker_compose_ps.jpeg" alt="Terminal mostrando el estado de los contenedores">
+                    <p class="media-caption">Figura 17: Estado de los contenedores con docker-compose ps</p>
+                </div>
+
+                <h4>Ver logs de los servicios</h4>
+                <pre><code># Ver logs de todos los servicios
+docker-compose logs
+
+# Ver logs solo de WordPress (últimas 50 líneas)
+docker-compose logs --tail=50 wordpress
+
+# Ver logs en tiempo real (seguir nuevos logs)
+docker-compose logs -f wordpress
+
+# Salir del seguimiento de logs: Ctrl+C</code></pre>
+
+                <div class="media-box">
+                    <img src="img/18_docker_compose_logs.jpeg" alt="Terminal mostrando los logs de los servicios">
+                    <p class="media-caption">Figura 18: Logs de los servicios</p>
+                </div>
+
+                <h4>Verificar en Docker Desktop</h4>
+                <p>
+                    También puedes ver los contenedores en la interfaz gráfica de Docker Desktop:
+                </p>
+                <ol>
+                    <li>Abrir <strong>Docker Desktop</strong></li>
+                    <li>Ir a la sección <strong>Containers</strong></li>
+                    <li>Deberías ver el grupo <strong>wordpress-proyecto</strong> con 3 contenedores en verde (running)</li>
+                    <li>Puedes hacer clic en cada contenedor para ver sus logs, estadísticas, terminal, etc.</li>
+                </ol>
+
+                <div class="media-box">
+                    <img src="img/19_docker_desktop_contenedores.jpeg" alt="Docker Desktop mostrando los 3 contenedores en ejecución">
+                    <p class="media-caption">Figura 19: Contenedores en Docker Desktop</p>
+                </div>
+
+                <h4>Acceder a los servicios desde el navegador</h4>
+                <ul>
+                    <li><strong>WordPress:</strong> <a href="http://localhost:8080" target="_blank">http://localhost:8080</a></li>
+                    <li><strong>phpMyAdmin:</strong> <a href="http://localhost:8081" target="_blank">http://localhost:8081</a></li>
+                </ul>
+
+                <div class="callout info">
+                    <strong>📌 Nota:</strong> Si WordPress aún no está instalado, verás la pantalla de instalación
+                    (selección de idioma). Esto es normal y lo haremos en el siguiente paso.
+                </div>
+
+                <div class="media-box">
+                    <img src="img/20_navegador_wordpress_sin_instalar.jpeg" alt="Navegador mostrando la pantalla de instalación de WordPress">
+                    <p class="media-caption">Figura 20: WordPress sin instalar (pantalla inicial)</p>
+                </div>
+
+                <div class="media-box">
+                    <img src="img/21_navegador_phpmyadmin.jpeg" alt="Navegador mostrando la interfaz de phpMyAdmin">
+                    <p class="media-caption">Figura 21: phpMyAdmin funcionando</p>
+                </div>
+
+                <h4>Comandos útiles de Docker Compose</h4>
+                <pre><code># Parar todos los servicios (sin borrar contenedores)
+docker-compose stop
+
+# Arrancar servicios parados
+docker-compose start
+
+# Reiniciar todos los servicios
+docker-compose restart
+
+# Reiniciar solo un servicio
+docker-compose restart wordpress
+
+# Ver estadísticas de recursos (CPU, RAM, red...)
+docker stats
+
+# Parar y eliminar contenedores (mantiene volúmenes y red)
+docker-compose down
+
+# Parar, eliminar contenedores Y volúmenes (⚠️ PIERDES DATOS)
+docker-compose down -v
+
+# Reconstruir imágenes y levantar servicios
+docker-compose up -d --build</code></pre>
+
+                <div class="callout warn">
+                    <strong>⚠️ CUIDADO:</strong> <code>docker-compose down -v</code> elimina los volúmenes,
+                    lo que significa que perderás:
+                    <ul>
+                        <li>Toda la base de datos MySQL</li>
+                        <li>Todos los archivos de WordPress (temas, plugins, uploads...)</li>
+                    </ul>
+                    Solo usa este comando si quieres resetear completamente el proyecto.
+                </div>
+            </section>
+
+            <!-- Instalar WordPress (web) -->
+            <section id="instalar-wordpress-web">
+                <h3>Paso 5: Instalar WordPress (Interfaz Web)</h3>
+
+                <p>
+                    Ahora que Docker ha levantado los contenedores, vamos a completar la instalación de WordPress
+                    desde el navegador.
+                </p>
+
+                <h4>Acceder al instalador</h4>
+                <ol>
+                    <li>Abrir el navegador</li>
+                    <li>Ir a <a href="http://localhost:8080" target="_blank">http://localhost:8080</a></li>
+                    <li>Deberías ver la pantalla de selección de idioma</li>
+                </ol>
+
+                <div class="media-box">
+                    <img src="img/22_instalacion_01_idioma.jpeg" alt="Pantalla de selección de idioma de WordPress">
+                    <p class="media-caption">Figura 22: Selección de idioma</p>
+                </div>
+
+                <h4>Paso 1: Seleccionar idioma</h4>
+                <ul>
+                    <li>Seleccionar <strong>Español</strong></li>
+                    <li>Hacer clic en <strong>Continuar</strong></li>
+                </ul>
+
+                <h4>Paso 2: Pantalla de bienvenida</h4>
+                <p>
+                    WordPress te muestra información sobre lo que necesita (ya lo tenemos todo configurado con Docker).
+                </p>
+                <ul>
+                    <li>Hacer clic en <strong>¡Vamos a ello!</strong></li>
+                </ul>
+
+                <div class="media-box">
+                    <img src="img/23_instalacion_02_bienvenida.jpeg" alt="Pantalla de bienvenida de WordPress">
+                    <p class="media-caption">Figura 23: Pantalla de bienvenida</p>
+                </div>
+
+                <h4>Paso 3: Información de la base de datos</h4>
+                <p>
+                    Aquí WordPress pide los datos de conexión a MySQL. <strong>NO tienes que rellenar nada</strong>
+                    porque ya los configuramos en <code>docker-compose.yml</code> mediante variables de entorno.
+                </p>
+
+                <p>
+                    Pero por si acaso aparece el formulario, los datos son:
+                </p>
+                <ul>
+                    <li><strong>Nombre de la base de datos:</strong> <code>wordpress</code></li>
+                    <li><strong>Nombre de usuario:</strong> <code>wpuser</code></li>
+                    <li><strong>Contraseña:</strong> <code>wppassword123</code></li>
+                    <li><strong>Servidor de la base de datos:</strong> <code>db</code> (o <code>db:3306</code>)</li>
+                    <li><strong>Prefijo de tabla:</strong> <code>wp_</code> (dejar por defecto)</li>
+                </ul>
+
+                <div class="callout info">
+                    <strong>📌 Nota:</strong> En versiones recientes de la imagen de WordPress, si las variables
+                    de entorno están bien configuradas, esta pantalla se salta automáticamente.
+                </div>
+
+                <div class="media-box">
+                    <img src="img/24_instalacion_03_base_datos.jpeg" alt="Formulario de configuración de base de datos">
+                    <p class="media-caption">Figura 24: Configuración de base de datos (si aparece)</p>
+                </div>
+
+                <h4>Paso 4: Instalar WordPress</h4>
+                <p>
+                    Si la conexión a la base de datos fue exitosa, verás un mensaje de confirmación.
+                </p>
+                <ul>
+                    <li>Hacer clic en <strong>Realizar la instalación</strong> o <strong>Run the installation</strong></li>
+                </ul>
+
+
+                <h4>Paso 5: Información necesaria</h4>
+                <p>
+                    Ahora WordPress pide información sobre el sitio y el usuario administrador.
+                </p>
+
+                <ul>
+                    <li><strong>Título del sitio:</strong> Nombre de tu web (ej: "Mi Sitio WordPress")</li>
+                    <li><strong>Nombre de usuario:</strong> Usuario administrador (ej: "admin" o tu nombre)
+                        <div class="callout warn">
+                            ⚠️ <strong>NO uses "admin"</strong> como usuario en producción (es inseguro).
+                            Para desarrollo está bien.
+                        </div>
+                    </li>
+                    <li><strong>Contraseña:</strong> WordPress sugiere una contraseña fuerte (puedes usar esa o poner una propia)
+                        <ul>
+                            <li>✅ Guarda bien esta contraseña (la necesitarás para entrar)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Tu correo electrónico:</strong> Email del administrador (recibirás notificaciones aquí)</li>
+                    <li><strong>Visibilidad en los motores de búsqueda:</strong>
+                        <ul>
+                            <li>✅ <strong>MARCAR</strong> "Disuadir a los motores de búsqueda de indexar este sitio"</li>
+                            <li>Esto es importante para entornos de desarrollo (evita que Google indexe localhost)</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p>
+                    Hacer clic en <strong>Instalar WordPress</strong>.
+                </p>
+
+                <div class="media-box">
+                    <img src="img/26_instalacion_05_informacion.jpeg" alt="Formulario de información del sitio y usuario administrador">
+                    <p class="media-caption">Figura 26: Información del sitio y usuario administrador</p>
+                </div>
+
+                <h4>Paso 6: ¡Éxito!</h4>
+                <p>
+                    Si todo fue bien, verás una pantalla de éxito con el mensaje "¡Lo lograste!" o "Success!".
+                </p>
+                <ul>
+                    <li>Hacer clic en <strong>Acceder</strong> o <strong>Log in</strong></li>
+                </ul>
+
+                <h4>Paso 7: Iniciar sesión</h4>
+                <ul>
+                    <li>Introducir <strong>nombre de usuario</strong> y <strong>contraseña</strong> que configuraste</li>
+                    <li>(Opcional) Marcar "Recuérdame" para no tener que iniciar sesión cada vez</li>
+                    <li>Hacer clic en <strong>Acceder</strong></li>
+                </ul>
+
+                <div class="media-box">
+                    <img src="img/28_login_wordpress.jpeg" alt="Pantalla de inicio de sesión de WordPress">
+                    <p class="media-caption">Figura 28: Pantalla de inicio de sesión</p>
+                </div>
+
+                <h4>Paso 8: Panel de administración (Escritorio)</h4>
+                <p>
+                    ¡Bienvenido al <strong>escritorio de WordPress</strong>! Desde aquí gestionarás todo tu sitio.
+                </p>
+
+                <div class="media-box">
+                    <img src="img/29_escritorio_wordpress.jpeg" alt="Panel de administración de WordPress (Escritorio)">
+                    <p class="media-caption">Figura 29: Escritorio de WordPress</p>
+                </div>
+
+                <h4>Verificar el frontend</h4>
+                <p>
+                    Para ver cómo se ve tu sitio web (lo que ven los visitantes):
+                </p>
+                <ul>
+                    <li>En la barra superior, hacer clic en el nombre del sitio (arriba a la izquierda)</li>
+                    <li>O abrir una nueva pestaña y ir a <code>http://localhost:8080</code></li>
+                </ul>
+
+                <div class="media-box">
+                    <img src="img/30_frontend_wordpress_inicial.jpeg" alt="Frontend de WordPress con tema por defecto">
+                    <p class="media-caption">Figura 30: Frontend de WordPress (tema por defecto)</p>
+                </div>
+
+                <div class="callout tip">
+                    <strong>💡 Felicidades:</strong> Ya tienes WordPress funcionando con Docker. Ahora puedes:
+                    <ul>
+                        <li>Personalizar el diseño (temas)</li>
+                        <li>Añadir funcionalidades (plugins)</li>
+                        <li>Crear contenido (páginas, entradas)</li>
+                        <li>Gestionar usuarios</li>
+                    </ul>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============ CONFIGURACIÓN DE WORDPRESS ============ -->
+        <section id="configuracion-wordpress">
+            <h2>Configuración de WordPress</h2>
+
+            <p>
+                Después de instalar WordPress, es importante configurar algunos ajustes básicos
+                antes de empezar a trabajar en el sitio.
+            </p>
+
+            <h3>Ajustes Generales</h3>
+            <p>
+                Ir a <strong>Ajustes → Generales</strong>
+            </p>
+
+            <ul>
+                <li><strong>Título del sitio:</strong> Nombre de tu web (aparece en pestañas del navegador, resultados de Google...)</li>
+                <li><strong>Descripción corta:</strong> Lema o eslogan breve (ej: "El mejor blog de tecnología")</li>
+                <li><strong>Dirección de WordPress (URL):</strong> Dejar como está (<code>http://localhost:8080</code>)</li>
+                <li><strong>Dirección del sitio (URL):</strong> Dejar como está (<code>http://localhost:8080</code>)</li>
+                <li><strong>Dirección de correo electrónico:</strong> Email del administrador</li>
+                <li><strong>Membresía:</strong>
+                    <ul>
+                        <li>✅ Desmarcar "Cualquiera puede registrarse" (para evitar spam)</li>
+                        <li>Rol predeterminado: Suscriptor (si permites registro)</li>
+                    </ul>
+                </li>
+                <li><strong>Zona horaria:</strong> Seleccionar tu zona horaria (ej: Madrid, Barcelona...)</li>
+                <li><strong>Formato de fecha:</strong> Elegir formato europeo (d/m/Y → 25/12/2024)</li>
+                <li><strong>Formato de hora:</strong> Elegir formato 24h (H:i → 14:30) o 12h (g:i a → 2:30 pm)</li>
+                <li><strong>Idioma del sitio:</strong> Español</li>
+            </ul>
+
+            <p>
+                Hacer clic en <strong>Guardar cambios</strong>.
+            </p>
+            <!--
+                  <div class="media-box">
+                    <img src="img/31_ajustes_generales.jpeg" alt="Pantalla de Ajustes Generales de WordPress">
+                    <p class="media-caption">Figura 31: Ajustes Generales</p>
+                  </div>
+            -->
+            <h3>Ajustes de Lectura</h3>
+            <p>
+                Ir a <strong>Ajustes → Lectura</strong>
+            </p>
+
+            <ul>
+                <li><strong>Tu página de inicio muestra:</strong>
+                    <ul>
+                        <li><strong>Tus últimas entradas:</strong> Formato blog (últimos posts en inicio)</li>
+                        <li><strong>Una página estática:</strong> Sitio web corporativo (inicio personalizado)
+                            <ul>
+                                <li>Página de inicio: Elegir qué página se mostrará en la portada</li>
+                                <li>Página de entradas: Elegir qué página mostrará el blog</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><strong>Las páginas del sitio deben mostrar como máximo:</strong> Número de entradas por página (10 por defecto)</li>
+                <li><strong>Visibilidad en los motores de búsqueda:</strong>
+                    <ul>
+                        <li>✅ Marcar en desarrollo (evita indexación por Google)</li>
+                        <li>❌ Desmarcar en producción (permite indexación)</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <p>
+                Hacer clic en <strong>Guardar cambios</strong>.
+            </p>
+            <!--
+                  <div class="media-box">
+                    <img src="capturas/32_ajustes_lectura.png" alt="Pantalla de Ajustes de Lectura">
+                    <p class="media-caption">Figura 32: Ajustes de Lectura</p>
+                  </div>
+            -->
+            <h3>Ajustes de Enlaces Permanentes</h3>
+            <p>
+                Ir a <strong>Ajustes → Enlaces permanentes</strong>
+            </p>
+
+            <p>
+                Los <strong>permalinks</strong> (enlaces permanentes) definen la estructura de las URLs de tu sitio.
+            </p>
+
+            <h4>Opciones disponibles:</h4>
+            <ul>
+                <li><strong>Simple:</strong> <code>http://localhost:8080/?p=123</code> (❌ NO recomendado, feo y malo para SEO)</li>
+                <li><strong>Día y nombre:</strong> <code>http://localhost:8080/2024/12/25/mi-post/</code></li>
+                <li><strong>Mes y nombre:</strong> <code>http://localhost:8080/2024/12/mi-post/</code></li>
+                <li><strong>Numérico:</strong> <code>http://localhost:8080/archives/123</code></li>
+                <li><strong>Nombre de entrada:</strong> <code>http://localhost:8080/mi-post/</code> (✅ <strong>RECOMENDADO</strong>)</li>
+                <li><strong>Estructura personalizada:</strong> Definir tu propia estructura con etiquetas</li>
+            </ul>
+
+            <div class="callout tip">
+                <strong>💡 Recomendación:</strong> Usar <strong>"Nombre de entrada"</strong> porque:
+                <ul>
+                    <li>URLs limpias y legibles: <code>/servicios/</code> en lugar de <code>/?p=5</code></li>
+                    <li>Mejor para SEO (Google prefiere URLs descriptivas)</li>
+                    <li>Más fácil de recordar y compartir</li>
+                </ul>
+            </div>
+
+            <p>
+                Seleccionar <strong>Nombre de entrada</strong> y hacer clic en <strong>Guardar cambios</strong>.
+            </p>
+            <!--
+                  <div class="media-box">
+                    <img src="capturas/33_ajustes_permalinks.png" alt="Pantalla de Ajustes de Enlaces Permanentes">
+                    <p class="media-caption">Figura 33: Ajustes de Enlaces Permanentes</p>
+                  </div>
+            -->
+            <h3>Ajustes de Comentarios (Opcional)</h3>
+            <p>
+                Ir a <strong>Ajustes → Comentarios</strong>
+            </p>
+
+            <p>
+                Si NO quieres comentarios en tu sitio (webs corporativas normalmente no los tienen):
+            </p>
+            <ul>
+                <li>❌ Desmarcar "Permitir que los visitantes publiquen comentarios en las nuevas entradas"</li>
+            </ul>
+
+            <p>
+                Si SÍ quieres comentarios pero con moderación:
+            </p>
+            <ul>
+                <li>✅ Marcar "El comentario debe ser aprobado manualmente"</li>
+                <li>✅ Marcar "El autor del comentario debe haber publicado al menos un comentario previamente aprobado"</li>
+            </ul>
+            <!--
+                  <div class="media-box">
+                    <img src="capturas/34_ajustes_comentarios.png" alt="Pantalla de Ajustes de Comentarios">
+                    <p class="media-caption">Figura 34: Ajustes de Comentarios</p>
+                  </div>
+                </section>
+            -->
+            <!-- ============ TEMAS Y PLANTILLAS ============ -->
+            <!-- <section id="temas-plantillas">
+               <h2>Temas y Plantillas</h2>
+
+               <p>
+                 Los <strong>temas</strong> (themes) en WordPress controlan el aspecto visual de tu sitio web.
+                 Un tema define la estructura, el diseño, los colores, las tipografías y el layout de tu sitio
+                 sin afectar al contenido.
+               </p>
+
+               <div class="callout tip">
+                 <strong>💡 Separación contenido/presentación:</strong> WordPress separa claramente el contenido
+                 (páginas, entradas, medios) de la presentación (tema). Puedes cambiar de tema sin perder contenido.
+               </div>
+
+               <h3 id="elegir-tema">Elegir un Tema</h3>
+
+               <p>
+                 WordPress viene con un tema por defecto (actualmente Twenty Twenty-Four). Puedes:
+               </p>
+
+               <ul>
+                 <li><strong>Usar el tema por defecto</strong> (funcional pero genérico)</li>
+                 <li><strong>Instalar un tema gratuito</strong> del repositorio oficial de WordPress.org</li>
+                 <li><strong>Comprar un tema premium</strong> (ThemeForest, Elegant Themes, etc.)</li>
+                 <li><strong>Crear tu propio tema</strong> (requiere conocimientos de PHP, HTML, CSS)</li>
+               </ul>
+
+               <h4>Instalar un tema desde el repositorio</h4>
+
+               <p>
+                 Ir a <strong>Apariencia → Temas → Añadir nuevo</strong>
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/35_temas_anadir.png" alt="Pantalla de Añadir Nuevo Tema">
+                 <p class="media-caption">Figura 35: Añadir Nuevo Tema</p>
+               </div>
+
+               <p>
+                 Puedes buscar temas por:
+               </p>
+               <ul>
+                 <li><strong>Nombre</strong> (ej: "Astra", "OceanWP", "GeneratePress")</li>
+                 <li><strong>Filtros</strong>: Popular, Recientes, Favoritos, Filtro de características</li>
+                 <li><strong>Etiquetas</strong>: blog, portfolio, e-commerce, restaurant, etc.</li>
+               </ul>
+
+               <p>
+                 Al encontrar un tema que te guste:
+               </p>
+               <ol>
+                 <li>Hacer clic en <strong>Vista previa</strong> para verlo en acción con tu contenido</li>
+                 <li>Si te convence, hacer clic en <strong>Instalar</strong></li>
+                 <li>Una vez instalado, hacer clic en <strong>Activar</strong></li>
+               </ol>
+
+               <div class="media-box">
+                 <img src="capturas/36_tema_instalado.png" alt="Tema instalado y activado">
+                 <p class="media-caption">Figura 36: Tema instalado y activado</p>
+               </div>
+
+               <div class="callout warning">
+                 <strong>⚠️ Importante:</strong> Solo puede haber UN tema activo a la vez. Al activar un nuevo tema,
+                 el anterior se desactiva automáticamente (pero sigue instalado por si quieres volver a él).
+               </div>
+
+               <h4>Temas recomendados (gratuitos)</h4>
+
+               <table>
+                 <thead>
+                   <tr>
+                     <th>Tema</th>
+                     <th>Características</th>
+                     <th>Ideal para</th>
+                   </tr>
+                 </thead>
+                 <tbody>
+                   <tr>
+                     <td><strong>Astra</strong></td>
+                     <td>Muy personalizable, ligero, compatible con page builders</td>
+                     <td>Todo tipo de sitios, especialmente negocios y tiendas</td>
+                   </tr>
+                   <tr>
+                     <td><strong>OceanWP</strong></td>
+                     <td>Multipropósito, muchas demos, WooCommerce integrado</td>
+                     <td>Tiendas online, restaurantes, hoteles</td>
+                   </tr>
+                   <tr>
+                     <td><strong>GeneratePress</strong></td>
+                     <td>Minimalista, muy rápido, código limpio</td>
+                     <td>Blogs, sitios corporativos simples</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Neve</strong></td>
+                     <td>Moderno, responsive, compatible con Elementor</td>
+                     <td>Portfolios, agencias, negocios modernos</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Zakra</strong></td>
+                     <td>Multipropósito, muchas plantillas prediseñadas</td>
+                     <td>Cualquier tipo de sitio web</td>
+                   </tr>
+                 </tbody>
+               </table>
+
+               <h3 id="personalizador">El Personalizador de WordPress</h3>
+
+               <p>
+                 El <strong>Personalizador</strong> (Customizer) es una interfaz visual que permite modificar
+                 la apariencia del tema en tiempo real. Se accede desde <strong>Apariencia → Personalizar</strong>.
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/37_personalizador.png" alt="Interfaz del Personalizador de WordPress">
+                 <p class="media-caption">Figura 37: El Personalizador de WordPress</p>
+               </div>
+
+               <p>
+                 Opciones comunes en el Personalizador:
+               </p>
+
+               <ul>
+                 <li><strong>Identidad del sitio:</strong> Título, lema, logo, favicon</li>
+                 <li><strong>Colores:</strong> Paleta de colores del sitio (primarios, secundarios, fondos, textos)</li>
+                 <li><strong>Tipografía:</strong> Fuentes para encabezados y cuerpo (si el tema lo permite)</li>
+                 <li><strong>Cabecera:</strong> Altura, disposición, imagen de fondo</li>
+                 <li><strong>Menús:</strong> Ubicaciones de menús</li>
+                 <li><strong>Widgets:</strong> Áreas de widgets (sidebar, footer, etc.)</li>
+                 <li><strong>Ajustes de página de inicio:</strong> Estática o últimas entradas</li>
+                 <li><strong>CSS adicional:</strong> Añadir CSS personalizado (ver siguiente sección)</li>
+               </ul>
+
+               <div class="callout tip">
+                 <strong>💡 Vista previa en vivo:</strong> Todos los cambios se ven en tiempo real en el panel derecho.
+                 NO se aplican hasta que hagas clic en <strong>Publicar</strong>.
+               </div>
+
+               <h4>Configurar Logo y Favicon</h4>
+
+               <p>
+                 En <strong>Personalizar → Identidad del sitio</strong>:
+               </p>
+
+               <ul>
+                 <li><strong>Logo:</strong> Imagen que representa tu marca (formato PNG con fondo transparente recomendado). Tamaño recomendado: 250-400px de ancho</li>
+                 <li><strong>Favicon:</strong> Icono pequeño que aparece en la pestaña del navegador (16x16 o 32x32 px). Formato: ICO, PNG o SVG</li>
+               </ul>
+
+               <div class="media-box">
+                 <img src="capturas/38_logo_favicon.png" alt="Configuración de Logo y Favicon">
+                 <p class="media-caption">Figura 38: Configuración de Logo y Favicon</p>
+               </div>
+
+               <h4>Configurar Colores</h4>
+
+               <p>
+                 En <strong>Personalizar → Colores</strong> (la ubicación exacta depende del tema):
+               </p>
+
+               <ul>
+                 <li><strong>Color primario:</strong> Para botones, enlaces, elementos destacados</li>
+                 <li><strong>Color secundario:</strong> Para fondos, detalles</li>
+                 <li><strong>Color de cabecera:</strong> Fondo o texto de la cabecera</li>
+                 <li><strong>Color de fondo:</strong> Fondo general del sitio</li>
+                 <li><strong>Color del texto:</strong> Color del texto principal</li>
+               </ul>
+
+               <div class="callout tip">
+                 <strong>💡 Paleta de colores coherente:</strong> Usa herramientas como <a href="https://coolors.co" target="_blank">Coolors.co</a>
+                 o <a href="https://color.adobe.com" target="_blank">Adobe Color</a> para crear paletas armónicas.
+               </div>
+
+               <div class="media-box">
+                 <img src="capturas/39_colores.png" alt="Configuración de Colores">
+                 <p class="media-caption">Figura 39: Configuración de Paleta de Colores</p>
+               </div>
+
+               <h4>Configurar Tipografías</h4>
+
+               <p>
+                 Algunos temas permiten cambiar las fuentes desde <strong>Personalizar → Tipografía</strong>:
+               </p>
+
+               <ul>
+                 <li><strong>Fuente de encabezados:</strong> Para H1, H2, H3, etc. (suele ser más decorativa o bold)</li>
+                 <li><strong>Fuente del cuerpo:</strong> Para párrafos y texto general (debe ser muy legible)</li>
+                 <li><strong>Tamaños de fuente:</strong> Ajustar tamaños base</li>
+               </ul>
+
+               <div class="callout tip">
+                 <strong>💡 Google Fonts:</strong> La mayoría de temas integran Google Fonts, con miles de fuentes gratuitas.
+                 Combinaciones populares:
+                 <ul>
+                   <li>Encabezados: <strong>Montserrat</strong> / Cuerpo: <strong>Open Sans</strong></li>
+                   <li>Encabezados: <strong>Playfair Display</strong> / Cuerpo: <strong>Lato</strong></li>
+                   <li>Encabezados: <strong>Roboto Slab</strong> / Cuerpo: <strong>Roboto</strong></li>
+                 </ul>
+               </div>
+
+               <div class="media-box">
+                 <img src="capturas/40_tipografias.png" alt="Configuración de Tipografías">
+                 <p class="media-caption">Figura 40: Configuración de Tipografías</p>
+               </div>
+
+               <h3 id="child-themes">Child Themes (Temas Hijo)</h3>
+
+               <p>
+                 Un <strong>tema hijo</strong> (child theme) es un tema que hereda toda la funcionalidad y estilos
+                 de un <strong>tema padre</strong> (parent theme), pero permite realizar modificaciones sin tocar
+                 el código del tema original.
+               </p>
+
+               <h4>¿Por qué usar un Child Theme?</h4>
+
+               <ul>
+                 <li><strong>Actualizaciones seguras:</strong> Si modificas directamente el tema y lo actualizas, pierdes todos tus cambios. Con un child theme, tus modificaciones se conservan.</li>
+                 <li><strong>Organización:</strong> Tus personalizaciones están en un lugar separado, fácil de identificar</li>
+                 <li><strong>Reversibilidad:</strong> Puedes desactivar el child theme y volver al tema padre en cualquier momento</li>
+               </ul>
+
+               <div class="callout warning">
+                 <strong>⚠️ Importante:</strong> Si vas a modificar archivos PHP, plantillas o funciones del tema,
+                 SIEMPRE usa un child theme. Si solo vas a añadir CSS personalizado, puedes usar el Personalizador
+                 (sección "CSS Adicional").
+               </div>
+
+               <h4>Crear un Child Theme manualmente</h4>
+
+               <p>
+                 Los child themes se crean en el directorio <code>/wp-content/themes/</code>. Vamos a crear uno
+                 para el tema "Astra" como ejemplo.
+               </p>
+
+               <p><strong>Paso 1:</strong> Crear carpeta del child theme</p>
+
+               <pre><code>wp-content/
+         └── themes/
+             ├── astra/              ← Tema padre
+             └── astra-child/        ← Tema hijo (crear esta carpeta)</code></pre>
+
+               <p><strong>Paso 2:</strong> Crear archivo <code>style.css</code> dentro de <code>astra-child/</code></p>
+
+               <pre><code>/*
+          Theme Name:   Astra Child
+          Theme URI:    https://ejemplo.com/
+          Description:  Tema hijo de Astra para personalizaciones
+          Author:       Tu Nombre
+          Author URI:   https://ejemplo.com/
+          Template:     astra
+          Version:      1.0.0
+          Text Domain:  astra-child
+         */
+
+         /* Aquí irán tus estilos personalizados */</code></pre>
+
+               <div class="callout tip">
+                 <strong>💡 Campo crítico:</strong> <code>Template: astra</code> indica el nombre de la carpeta del tema padre.
+                 Debe coincidir exactamente con el nombre de la carpeta del tema padre.
+               </div>
+
+               <p><strong>Paso 3:</strong> Crear archivo <code>functions.php</code> dentro de <code>astra-child/</code></p>
+
+               <pre><code>&lt;?php
+         /**
+          * Funciones del tema hijo Astra
+          */
+
+         // Encolar estilos del tema padre y del tema hijo
+         function astra_child_enqueue_styles() {
+             // Estilo del tema padre
+             wp_enqueue_style( 'astra-parent-style', get_template_directory_uri() . '/style.css' );
+
+             // Estilo del tema hijo
+             wp_enqueue_style( 'astra-child-style',
+                 get_stylesheet_directory_uri() . '/style.css',
+                 array( 'astra-parent-style' ), // Dependencia del padre
+                 wp_get_theme()->get('Version') // Versión del child theme
+             );
+         }
+         add_action( 'wp_enqueue_scripts', 'astra_child_enqueue_styles' );
+         ?&gt;</code></pre>
+
+               <p><strong>Paso 4:</strong> Activar el child theme</p>
+
+               <p>
+                 Ir a <strong>Apariencia → Temas</strong>, verás el tema hijo "Astra Child". Hacer clic en <strong>Activar</strong>.
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/41_child_theme.png" alt="Child Theme activado">
+                 <p class="media-caption">Figura 41: Child Theme activado</p>
+               </div>
+
+               <div class="callout tip">
+                 <strong>💡 Plugins para crear Child Themes:</strong> Si prefieres no hacerlo manualmente, puedes usar
+                 plugins como <strong>Child Theme Configurator</strong> o <strong>WP Child Theme Generator</strong>.
+               </div>
+
+               <h3 id="css-personalizado">CSS Personalizado</h3>
+
+               <p>
+                 Hay varias formas de añadir CSS personalizado en WordPress:
+               </p>
+
+               <h4>Opción 1: CSS Adicional del Personalizador (Más simple)</h4>
+
+               <p>
+                 Ir a <strong>Apariencia → Personalizar → CSS adicional</strong>
+               </p>
+
+               <p>
+                 Escribir tu CSS personalizado directamente en el editor. Los cambios se ven en tiempo real.
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/42_css_adicional.png" alt="Panel de CSS Adicional">
+                 <p class="media-caption">Figura 42: CSS Adicional en el Personalizador</p>
+               </div>
+
+               <p><strong>Ejemplo:</strong> Cambiar el color de los botones</p>
+
+               <pre><code>/* Cambiar color de fondo de todos los botones */
+         .button, .btn, input[type="submit"] {
+             background-color: #e63946 !important;
+             border-color: #e63946 !important;
+         }
+
+         /* Efecto hover en botones */
+         .button:hover, .btn:hover, input[type="submit"]:hover {
+             background-color: #d62828 !important;
+         }</code></pre>
+
+               <div class="callout tip">
+                 <strong>💡 Uso de !important:</strong> A veces necesitas <code>!important</code> para sobrescribir
+                 estilos del tema. Úsalo solo cuando sea necesario.
+               </div>
+
+               <h4>Opción 2: Archivo style.css del Child Theme (Más organizado)</h4>
+
+               <p>
+                 Si creaste un child theme, edita el archivo <code>style.css</code> del child theme y añade tus estilos.
+               </p>
+
+               <p><strong>Ventaja:</strong> Código organizado en archivos, fácil de versionar con Git, más profesional.</p>
+
+               <p><strong>Ejemplo de personalizaciones comunes:</strong></p>
+
+               <pre><code>/* ========== TIPOGRAFÍA ========== */
+
+         /* Cambiar fuente de los encabezados */
+         h1, h2, h3, h4, h5, h6 {
+             font-family: 'Montserrat', sans-serif;
+             font-weight: 700;
+         }
+
+         /* Cambiar fuente del cuerpo */
+         body, p {
+             font-family: 'Open Sans', sans-serif;
+             font-size: 16px;
+             line-height: 1.6;
+         }
+
+         /* ========== COLORES ========== */
+
+         /* Color primario */
+         a {
+             color: #0077b6;
+         }
+
+         a:hover {
+             color: #023e8a;
+         }
+
+         /* Fondo de la cabecera */
+         .site-header {
+             background-color: #023e8a;
+         }
+
+         /* ========== BOTONES ========== */
+
+         .button, .btn {
+             background-color: #0077b6;
+             color: white;
+             padding: 12px 24px;
+             border-radius: 4px;
+             text-decoration: none;
+             transition: background-color 0.3s ease;
+         }
+
+         .button:hover, .btn:hover {
+             background-color: #023e8a;
+         }
+
+         /* ========== AJUSTES DEL LAYOUT ========== */
+
+         /* Ancho máximo del contenedor */
+         .container {
+             max-width: 1200px;
+         }
+
+         /* Espaciado entre secciones */
+         section {
+             padding: 60px 0;
+         }
+
+         /* ========== FOOTER ========== */
+
+         .site-footer {
+             background-color: #1a1a1a;
+             color: #ffffff;
+             padding: 40px 0;
+             text-align: center;
+         }</code></pre>
+
+               <h4>Herramientas para inspeccionar CSS</h4>
+
+               <p>
+                 Para saber qué clases CSS usar, usa las <strong>Herramientas de Desarrollador del navegador</strong>:
+               </p>
+
+               <ul>
+                 <li><strong>Chrome/Edge:</strong> F12 o clic derecho → Inspeccionar</li>
+                 <li><strong>Firefox:</strong> F12 o clic derecho → Inspeccionar elemento</li>
+                 <li><strong>Safari:</strong> Cmd+Option+I (Mac)</li>
+               </ul>
+
+               <div class="media-box">
+                 <img src="capturas/43_inspeccionar_elemento.png" alt="Herramientas de desarrollador inspeccionando un botón">
+                 <p class="media-caption">Figura 43: Inspeccionar elemento para ver clases CSS</p>
+               </div>
+
+               <p>
+                 Con el inspector puedes:
+               </p>
+               <ul>
+                 <li>Ver las clases CSS aplicadas a un elemento</li>
+                 <li>Probar cambios de CSS en tiempo real (temporal, no se guarda)</li>
+                 <li>Copiar selectores para usarlos en tu CSS personalizado</li>
+               </ul>
+
+               <div class="callout tip">
+                 <strong>💡 Responsive:</strong> Usa media queries para adaptar tu CSS a diferentes tamaños de pantalla:
+                 <pre><code>/* Móviles (hasta 768px) */
+         @media (max-width: 768px) {
+             .container {
+                 padding: 0 15px;
+             }
+
+             h1 {
+                 font-size: 28px;
+             }
+         }</code></pre>
+               </div>
+             </section>
+         -->
+            <!-- ============ USUARIOS Y ROLES ============ -->
+            <!--
+             <section id="usuarios-roles">
+               <h2>Usuarios y Roles</h2>
+
+               <p>
+                 WordPress tiene un sistema de <strong>usuarios</strong> y <strong>roles</strong> que permite controlar
+                 quién puede acceder al sitio y qué acciones puede realizar cada persona.
+               </p>
+
+               <h3>Roles predeterminados en WordPress</h3>
+
+               <p>
+                 WordPress incluye 5 roles predefinidos (más Super Administrador en instalaciones multisitio):
+               </p>
+
+               <table>
+                 <thead>
+                   <tr>
+                     <th>Rol</th>
+                     <th>Capacidades</th>
+                     <th>Uso típico</th>
+                   </tr>
+                 </thead>
+                 <tbody>
+                   <tr>
+                     <td><strong>Super Administrador</strong></td>
+                     <td>Control total en instalaciones multisitio (red de sitios)</td>
+                     <td>Solo en WordPress Multisitio</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Administrador</strong></td>
+                     <td>
+                       <ul>
+                         <li>Control total del sitio</li>
+                         <li>Instalar/eliminar plugins y temas</li>
+                         <li>Gestionar usuarios</li>
+                         <li>Modificar cualquier contenido</li>
+                         <li>Cambiar ajustes del sitio</li>
+                       </ul>
+                     </td>
+                     <td>Propietario del sitio, desarrollador</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Editor</strong></td>
+                     <td>
+                       <ul>
+                         <li>Publicar, editar y eliminar entradas y páginas (propias y ajenas)</li>
+                         <li>Moderar comentarios</li>
+                         <li>Gestionar categorías y etiquetas</li>
+                         <li>❌ NO puede instalar plugins/temas ni gestionar usuarios</li>
+                       </ul>
+                     </td>
+                     <td>Jefe de contenidos, editor jefe</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Autor</strong></td>
+                     <td>
+                       <ul>
+                         <li>Publicar, editar y eliminar SOLO sus propias entradas</li>
+                         <li>Subir archivos</li>
+                         <li>❌ NO puede editar páginas ni entradas de otros</li>
+                       </ul>
+                     </td>
+                     <td>Redactor, blogger invitado</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Colaborador</strong></td>
+                     <td>
+                       <ul>
+                         <li>Escribir y editar sus propias entradas</li>
+                         <li>❌ NO puede publicar (quedan pendientes de revisión)</li>
+                         <li>❌ NO puede subir archivos</li>
+                       </ul>
+                     </td>
+                     <td>Escritor principiante, freelance sin confianza plena</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Suscriptor</strong></td>
+                     <td>
+                       <ul>
+                         <li>Solo leer contenido</li>
+                         <li>Gestionar su propio perfil</li>
+                         <li>❌ NO puede crear contenido</li>
+                       </ul>
+                     </td>
+                     <td>Miembros registrados, comunidad de lectores</td>
+                   </tr>
+                 </tbody>
+               </table>
+
+               <div class="callout tip">
+                 <strong>💡 Principio de mínimos privilegios:</strong> Asigna a cada usuario el rol mínimo necesario
+                 para realizar su trabajo. No hagas a todo el mundo Administrador.
+               </div>
+
+               <h3>Gestionar usuarios</h3>
+
+               <h4>Crear un nuevo usuario</h4>
+
+               <p>
+                 Ir a <strong>Usuarios → Añadir nuevo</strong>
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/44_anadir_usuario.png" alt="Formulario para añadir nuevo usuario">
+                 <p class="media-caption">Figura 44: Añadir nuevo usuario</p>
+               </div>
+
+               <p>
+                 Campos del formulario:
+               </p>
+
+               <ul>
+                 <li><strong>Nombre de usuario:</strong> Único, no se puede cambiar después (ej: <code>jperez</code>)</li>
+                 <li><strong>Correo electrónico:</strong> Único, se usa para notificaciones y recuperación de contraseña</li>
+                 <li><strong>Nombre:</strong> Nombre real del usuario (opcional)</li>
+                 <li><strong>Apellidos:</strong> Apellidos del usuario (opcional)</li>
+                 <li><strong>Sitio web:</strong> URL personal o profesional (opcional)</li>
+                 <li><strong>Contraseña:</strong> WordPress genera una segura automáticamente, o puedes poner una personalizada</li>
+                 <li><strong>Enviar notificación al usuario:</strong> Envía email con datos de acceso</li>
+                 <li><strong>Rol:</strong> Elegir el rol apropiado (Suscriptor, Colaborador, Autor, Editor, Administrador)</li>
+               </ul>
+
+               <div class="callout warning">
+                 <strong>⚠️ Seguridad:</strong> Nunca uses nombres de usuario obvios como "admin", "administrator", "root".
+                 Son los primeros que prueban los atacantes en ataques de fuerza bruta.
+               </div>
+
+               <h4>Editar usuarios existentes</h4>
+
+               <p>
+                 Ir a <strong>Usuarios → Todos los usuarios</strong>
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/45_lista_usuarios.png" alt="Lista de todos los usuarios">
+                 <p class="media-caption">Figura 45: Lista de usuarios</p>
+               </div>
+
+               <p>
+                 Desde aquí puedes:
+               </p>
+
+               <ul>
+                 <li>Ver todos los usuarios registrados</li>
+                 <li>Cambiar el rol de un usuario (hover sobre el usuario → Editar)</li>
+                 <li>Eliminar usuarios (sus entradas pueden reasignarse a otro usuario)</li>
+                 <li>Filtrar usuarios por rol</li>
+               </ul>
+
+               <h4>Perfil de usuario</h4>
+
+               <p>
+                 Cada usuario puede editar su propio perfil en <strong>Usuarios → Tu perfil</strong>:
+               </p>
+
+               <ul>
+                 <li><strong>Opciones personales:</strong> Esquema de color del admin, idioma, editor visual</li>
+                 <li><strong>Nombre:</strong> Nombre para mostrar públicamente</li>
+                 <li><strong>Información de contacto:</strong> Email, sitio web, redes sociales (según plugins)</li>
+                 <li><strong>Información biográfica:</strong> Descripción corta que puede mostrarse en entradas</li>
+                 <li><strong>Imagen de perfil:</strong> WordPress usa <a href="https://gravatar.com" target="_blank">Gravatar</a> (asociado al email)</li>
+                 <li><strong>Gestión de cuenta:</strong> Cambiar contraseña, cerrar sesiones en otros dispositivos</li>
+               </ul>
+
+               <div class="media-box">
+                 <img src="capturas/46_perfil_usuario.png" alt="Pantalla de perfil de usuario">
+                 <p class="media-caption">Figura 46: Perfil de usuario</p>
+               </div>
+
+               <h3>Ajustes de membresía</h3>
+
+               <p>
+                 En <strong>Ajustes → Generales</strong>, sección "Membresía":
+               </p>
+
+               <ul>
+                 <li><strong>Cualquiera puede registrarse:</strong> ✅ Permite registro público / ❌ Solo administradores crean usuarios</li>
+                 <li><strong>Rol predeterminado para nuevos usuarios:</strong> Rol asignado automáticamente (normalmente "Suscriptor")</li>
+               </ul>
+
+               <div class="media-box">
+                 <img src="capturas/47_ajustes_membresia.png" alt="Ajustes de membresía">
+                 <p class="media-caption">Figura 47: Ajustes de membresía</p>
+               </div>
+
+               <div class="callout warning">
+                 <strong>⚠️ Registro público:</strong> Para webs corporativas, se recomienda <strong>desactivar</strong>
+                 el registro público para evitar spam y usuarios no deseados. Solo el administrador crea usuarios manualmente.
+               </div>
+
+               <h3>Roles personalizados (avanzado)</h3>
+
+               <p>
+                 Los 5 roles predeterminados cubren la mayoría de casos, pero a veces necesitas roles personalizados
+                 (ej: "Gestor de Productos" que solo gestiona WooCommerce, "Moderador" que solo modera comentarios).
+               </p>
+
+               <p>
+                 Para crear roles personalizados puedes:
+               </p>
+
+               <ul>
+                 <li><strong>Plugin User Role Editor:</strong> Interfaz visual para crear/modificar roles y capacidades</li>
+                 <li><strong>Plugin Members:</strong> Similar, muy completo</li>
+                 <li><strong>Código PHP:</strong> Usar función <code>add_role()</code> en el <code>functions.php</code> del child theme (requiere conocimientos de PHP)</li>
+               </ul>
+
+               <div class="callout tip">
+                 <strong>💡 Capacidades (capabilities):</strong> Cada rol tiene un conjunto de "capacidades" (permissions).
+                 Ejemplos: <code>edit_posts</code>, <code>publish_pages</code>, <code>manage_options</code>, <code>delete_users</code>.
+                 Los plugins de gestión de roles permiten asignar capacidades específicas a cada rol personalizado.
+               </div>
+             </section>
+         -->
+
+            <!-- ============ PLUGINS ============ -->
+
+            <!--
+            <section id="plugins">
+              <h2>Plugins</h2>
+
+              <p>
+                Los <strong>plugins</strong> son extensiones que añaden funcionalidades a WordPress. WordPress por sí solo
+                es un CMS básico, pero con plugins puedes convertirlo en casi cualquier cosa: tienda online, red social,
+                plataforma de cursos, foro, sistema de reservas, etc.
+              </p>
+
+              <div class="callout tip">
+                <strong>💡 Ecosistema de plugins:</strong> WordPress.org tiene más de <strong>60.000 plugins gratuitos</strong>.
+                También existen plugins de pago (premium) con funcionalidades avanzadas y soporte.
+              </div>
+
+              <h3 id="que-son-plugins">¿Qué son los Plugins?</h3>
+
+              <p>
+                Un plugin es un paquete de código (principalmente PHP, pero también puede incluir JavaScript, CSS, imágenes)
+                que se integra con WordPress mediante un sistema de <strong>hooks</strong> (ganchos) y <strong>filters</strong>
+                (filtros), permitiendo:
+              </p>
+
+              <ul>
+                <li><strong>Añadir nuevas funcionalidades:</strong> Formularios de contacto, SEO, copias de seguridad, seguridad, optimización de velocidad, etc.</li>
+                <li><strong>Modificar comportamiento existente:</strong> Cambiar cómo funcionan las búsquedas, el login, los comentarios, etc.</li>
+                <li><strong>Extender áreas del admin:</strong> Añadir nuevas páginas de configuración, metaboxes, tipos de contenido personalizados</li>
+                <li><strong>Integrar servicios externos:</strong> Pasarelas de pago, newsletters, redes sociales, analytics, etc.</li>
+              </ul>
+
+              <h4>Tipos de plugins según su función</h4>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Categoría</th>
+                    <th>Función</th>
+                    <th>Ejemplos populares</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>SEO</strong></td>
+                    <td>Optimización para motores de búsqueda</td>
+                    <td>Yoast SEO, Rank Math, All in One SEO</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Seguridad</strong></td>
+                    <td>Protección contra ataques, malware, spam</td>
+                    <td>Wordfence, Sucuri, iThemes Security</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rendimiento</strong></td>
+                    <td>Caché, optimización de imágenes, minificación</td>
+                    <td>WP Super Cache, W3 Total Cache, Autoptimize</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Backups</strong></td>
+                    <td>Copias de seguridad automáticas</td>
+                    <td>UpdraftPlus, BackWPup, Duplicator</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Formularios</strong></td>
+                    <td>Crear formularios de contacto, encuestas, etc.</td>
+                    <td>Contact Form 7, WPForms, Gravity Forms</td>
+                  </tr>
+                  <tr>
+                    <td><strong>E-commerce</strong></td>
+                    <td>Crear tiendas online</td>
+                    <td>WooCommerce, Easy Digital Downloads</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Page Builders</strong></td>
+                    <td>Constructores visuales de páginas</td>
+                    <td>Elementor, Beaver Builder, Divi Builder</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Redes Sociales</strong></td>
+                    <td>Compartir en redes, integración, feeds</td>
+                    <td>Social Warfare, Smash Balloon, Revive Old Posts</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Email Marketing</strong></td>
+                    <td>Newsletters, automatización, listas</td>
+                    <td>Mailchimp for WP, Newsletter, MailPoet</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Multimedia</strong></td>
+                    <td>Galerías, sliders, vídeos, audio</td>
+                    <td>Envira Gallery, Slider Revolution, Smart Slider 3</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3 id="instalar-plugins">Instalar Plugins</h3>
+
+              <h4>Método 1: Desde el repositorio de WordPress.org</h4>
+
+              <p>
+                Ir a <strong>Plugins → Añadir nuevo</strong>
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/48_anadir_plugin.png" alt="Pantalla de Añadir Nuevo Plugin">
+                <p class="media-caption">Figura 48: Añadir Nuevo Plugin</p>
+              </div>
+
+              <p>
+                Puedes buscar plugins por:
+              </p>
+
+              <ul>
+                <li><strong>Nombre:</strong> Buscar directamente el plugin (ej: "Contact Form 7")</li>
+                <li><strong>Categoría:</strong> Destacados, Populares, Recomendados, Favoritos</li>
+                <li><strong>Etiquetas:</strong> SEO, security, gallery, slider, etc.</li>
+              </ul>
+
+              <p><strong>Proceso de instalación:</strong></p>
+
+              <ol>
+                <li>Buscar el plugin deseado</li>
+                <li>Hacer clic en <strong>Instalar ahora</strong></li>
+                <li>Esperar a que se descargue e instale</li>
+                <li>Hacer clic en <strong>Activar</strong></li>
+              </ol>
+
+              <div class="media-box">
+                <img src="capturas/49_instalar_plugin.png" alt="Proceso de instalación de un plugin">
+                <p class="media-caption">Figura 49: Instalar y activar plugin</p>
+              </div>
+
+              <div class="callout tip">
+                <strong>💡 Criterios para elegir un plugin:</strong>
+                <ul>
+                  <li>✅ <strong>Instalaciones activas:</strong> Más de 10.000 instalaciones indica confiabilidad</li>
+                  <li>✅ <strong>Valoraciones:</strong> 4+ estrellas</li>
+                  <li>✅ <strong>Última actualización:</strong> Actualizado en los últimos 6 meses</li>
+                  <li>✅ <strong>Compatible con tu versión de WordPress</strong></li>
+                  <li>✅ <strong>Reseñas:</strong> Leer experiencias de otros usuarios</li>
+                </ul>
+              </div>
+
+              <h4>Método 2: Subir un plugin manualmente (archivo .zip)</h4>
+
+              <p>
+                Algunos plugins premium (de pago) o plugins descargados de fuentes externas vienen en formato .zip.
+              </p>
+
+              <p><strong>Proceso:</strong></p>
+
+              <ol>
+                <li>Ir a <strong>Plugins → Añadir nuevo → Subir plugin</strong></li>
+                <li>Hacer clic en <strong>Seleccionar archivo</strong></li>
+                <li>Elegir el archivo .zip del plugin</li>
+                <li>Hacer clic en <strong>Instalar ahora</strong></li>
+                <li>Una vez instalado, hacer clic en <strong>Activar plugin</strong></li>
+              </ol>
+
+              <div class="media-box">
+                <img src="capturas/50_subir_plugin.png" alt="Subir plugin manualmente">
+                <p class="media-caption">Figura 50: Subir plugin desde archivo .zip</p>
+              </div>
+
+              <h4>Método 3: Vía FTP/SFTP (avanzado)</h4>
+
+              <p>
+                Si tienes acceso FTP al servidor, puedes subir la carpeta del plugin directamente a <code>/wp-content/plugins/</code>
+                y luego activarlo desde el panel de WordPress.
+              </p>
+
+              <h3 id="configurar-plugins">Configurar Plugins</h3>
+
+              <p>
+                Una vez activado un plugin, normalmente aparece una nueva entrada en el menú lateral del admin de WordPress.
+                La ubicación varía según el plugin:
+              </p>
+
+              <ul>
+                <li><strong>Menú propio:</strong> Algunos plugins añaden un menú principal (ej: WooCommerce, Yoast SEO)</li>
+                <li><strong>Submenu en "Ajustes":</strong> Plugins de configuración general (ej: WP Super Cache → Ajustes)</li>
+                <li><strong>Submenu en "Herramientas":</strong> Plugins de utilidades (ej: Import/Export)</li>
+                <li><strong>Metaboxes en entradas/páginas:</strong> Plugins que modifican el editor (ej: Yoast SEO añade metabox)</li>
+              </ul>
+
+              <div class="media-box">
+                <img src="capturas/51_menu_plugin.png" alt="Menú de configuración de un plugin">
+                <p class="media-caption">Figura 51: Entrada de menú de un plugin</p>
+              </div>
+
+              <p>
+                <strong>Configuración típica de plugins:</strong>
+              </p>
+
+              <ol>
+                <li><strong>Asistente de configuración inicial:</strong> Muchos plugins muestran un wizard la primera vez (ej: Yoast SEO, WooCommerce)</li>
+                <li><strong>Ajustes generales:</strong> Activar/desactivar funcionalidades, configurar API keys, conexiones externas</li>
+                <li><strong>Shortcodes:</strong> Algunos plugins generan shortcodes para insertar en páginas/entradas (ej: <code>[contact-form-7 id="123"]</code>)</li>
+                <li><strong>Widgets:</strong> Algunos añaden widgets para sidebars</li>
+                <li><strong>Bloques de Gutenberg:</strong> Plugins modernos añaden bloques personalizados al editor</li>
+              </ol>
+
+              <div class="callout tip">
+                <strong>💡 Documentación:</strong> Cada plugin suele tener documentación oficial. Búscala en la página del plugin
+                en WordPress.org o en el sitio web del desarrollador.
+              </div>
+
+              <h3>Gestionar plugins instalados</h3>
+
+              <p>
+                Ir a <strong>Plugins → Plugins instalados</strong>
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/52_plugins_instalados.png" alt="Lista de plugins instalados">
+                <p class="media-caption">Figura 52: Plugins instalados</p>
+              </div>
+
+              <p>
+                Desde aquí puedes:
+              </p>
+
+              <ul>
+                <li><strong>Activar/Desactivar:</strong> Un plugin desactivado no se ejecuta pero sigue instalado</li>
+                <li><strong>Eliminar:</strong> Borra completamente el plugin (no se puede recuperar)</li>
+                <li><strong>Actualizar:</strong> Cuando hay actualizaciones disponibles, aparece notificación</li>
+                <li><strong>Ver detalles:</strong> Información sobre el plugin, versión, autor, descripción</li>
+              </ul>
+
+              <div class="callout warning">
+                <strong>⚠️ Antes de actualizar:</strong> Siempre haz una <strong>copia de seguridad</strong> antes de actualizar
+                plugins, especialmente en sitios en producción. Una actualización puede causar incompatibilidades.
+              </div>
+
+              <h3 id="buenas-practicas-plugins">Buenas Prácticas con Plugins</h3>
+
+              <h4>1. No instales demasiados plugins</h4>
+
+              <p>
+                Cada plugin añade código que debe ejecutarse. Demasiados plugins pueden:
+              </p>
+
+              <ul>
+                <li>❌ Ralentizar el sitio</li>
+                <li>❌ Causar conflictos entre ellos</li>
+                <li>❌ Incrementar vulnerabilidades de seguridad</li>
+                <li>❌ Complicar el mantenimiento</li>
+              </ul>
+
+              <div class="callout tip">
+                <strong>💡 Regla general:</strong> Instala solo los plugins que realmente necesitas. Si hay funcionalidad
+                que puedes lograr con código simple en el child theme, considera esa opción en lugar de un plugin.
+              </div>
+
+              <h4>2. Mantén los plugins actualizados</h4>
+
+              <p>
+                Las actualizaciones incluyen:
+              </p>
+
+              <ul>
+                <li>✅ Parches de seguridad (crítico)</li>
+                <li>✅ Corrección de bugs</li>
+                <li>✅ Nuevas funcionalidades</li>
+                <li>✅ Compatibilidad con nuevas versiones de WordPress</li>
+              </ul>
+
+              <p>
+                Configurar actualizaciones automáticas (con precaución) en <strong>Plugins → Plugins instalados → Habilitar actualizaciones automáticas</strong>
+              </p>
+
+              <h4>3. Desactiva y elimina plugins no utilizados</h4>
+
+              <p>
+                Si ya no usas un plugin:
+              </p>
+
+              <ol>
+                <li>Desactivarlo</li>
+                <li>Comprobar que todo funciona bien sin él</li>
+                <li>Eliminarlo definitivamente</li>
+              </ol>
+
+              <p>
+                Plugins desactivados no se ejecutan, pero siguen ocupando espacio y pueden ser un riesgo de seguridad
+                si tienen vulnerabilidades conocidas.
+              </p>
+
+              <h4>4. Revisa la compatibilidad antes de actualizar WordPress</h4>
+
+              <p>
+                Cuando sale una nueva versión de WordPress, algunos plugins pueden no ser compatibles inmediatamente.
+                Antes de actualizar WordPress en producción:
+              </p>
+
+              <ol>
+                <li>Comprobar en la página de cada plugin si es compatible con la nueva versión de WP</li>
+                <li>Hacer backup completo</li>
+                <li>Probar en entorno de desarrollo/staging primero</li>
+                <li>Luego actualizar en producción</li>
+              </ol>
+
+              <h4>5. Plugins de fuentes confiables</h4>
+
+              <ul>
+                <li>✅ <strong>WordPress.org:</strong> Repositorio oficial, revisado y seguro</li>
+                <li>✅ <strong>Desarrolladores reconocidos:</strong> Yoast, Automattic, WooCommerce, etc.</li>
+                <li>✅ <strong>Marketplaces oficiales:</strong> CodeCanyon (con precaución, revisar reseñas)</li>
+                <li>❌ <strong>Plugins "nulled" o crackeados:</strong> NUNCA instales versiones pirateadas de plugins premium. Suelen contener malware.</li>
+              </ul>
+
+              <h4>6. Detectar conflictos entre plugins</h4>
+
+              <p>
+                Si tras instalar un plugin algo deja de funcionar:
+              </p>
+
+              <ol>
+                <li>Desactivar TODOS los plugins</li>
+                <li>Verificar si el problema desaparece</li>
+                <li>Reactivar plugins uno por uno hasta encontrar el culpable</li>
+                <li>Buscar alternativas o contactar con el soporte del plugin problemático</li>
+              </ol>
+
+              <div class="callout tip">
+                <strong>💡 Plugin para debug:</strong> <strong>Query Monitor</strong> es un plugin excelente para detectar
+                errores, consultas lentas a la base de datos, y problemas de rendimiento causados por plugins.
+              </div>
+
+              <h4>7. Backups antes de cambios importantes</h4>
+
+              <p>
+                Antes de:
+              </p>
+
+              <ul>
+                <li>Instalar un nuevo plugin importante</li>
+                <li>Actualizar plugins críticos (WooCommerce, page builders, etc.)</li>
+                <li>Desactivar/eliminar plugins</li>
+              </ul>
+
+              <p>
+                Realiza un <strong>backup completo</strong> (archivos + base de datos). Plugins recomendados para backups:
+                <strong>UpdraftPlus</strong>, <strong>Duplicator</strong>, <strong>BackWPup</strong>.
+              </p>
+            </section>
+        -->
+            <!-- ============ WOOCOMMERCE ============ -->
+
+            <!--
+            <section id="woocommerce">
+              <h2>WooCommerce</h2>
+
+              <p>
+                <strong>WooCommerce</strong> es el plugin de e-commerce (comercio electrónico) más popular del mundo.
+                Convierte tu WordPress en una <strong>tienda online completa</strong> con gestión de productos, carrito de compra,
+                pasarelas de pago, envíos, impuestos, cupones, y mucho más.
+              </p>
+
+              <div class="callout info">
+                <strong>📊 Datos de WooCommerce:</strong>
+                <ul>
+                  <li>Usado en más del <strong>28% de todas las tiendas online del mundo</strong></li>
+                  <li>Más de <strong>5 millones de instalaciones activas</strong></li>
+                  <li>Gratuito y open source (desarrollado por Automattic, la empresa detrás de WordPress.com)</li>
+                  <li>Ecosistema enorme de extensiones (gratuitas y premium)</li>
+                </ul>
+              </div>
+
+              <h3 id="que-es-woocommerce">¿Qué es WooCommerce?</h3>
+
+              <p>
+                WooCommerce es un <strong>plugin</strong> que añade a WordPress todas las funcionalidades necesarias
+                para gestionar una tienda online:
+              </p>
+
+              <ul>
+                <li><strong>Gestión de productos:</strong> Físicos, digitales, variables (tallas, colores), agrupados, afiliados</li>
+                <li><strong>Carrito de compra:</strong> Añadir productos, calcular totales, aplicar cupones</li>
+                <li><strong>Proceso de pago (checkout):</strong> Formularios de facturación y envío, resumen del pedido</li>
+                <li><strong>Pasarelas de pago:</strong> PayPal, Stripe, tarjetas de crédito, transferencias, etc.</li>
+                <li><strong>Gestión de pedidos:</strong> Estados (pendiente, procesando, completado, cancelado), notas, emails automáticos</li>
+                <li><strong>Gestión de envíos:</strong> Zonas de envío, métodos, costes, integraciones con transportistas</li>
+                <li><strong>Impuestos:</strong> Configuración de IVA/tax según ubicación</li>
+                <li><strong>Cupones y descuentos:</strong> Códigos promocionales, descuentos por cantidad, etc.</li>
+                <li><strong>Informes:</strong> Ventas, productos más vendidos, cupones usados, stock</li>
+                <li><strong>Gestión de stock:</strong> Control de inventario, notificaciones de bajo stock</li>
+              </ul>
+
+              <h3 id="instalar-woocommerce">Instalar WooCommerce</h3>
+
+              <h4>Paso 1: Instalar el plugin</h4>
+
+              <p>
+                Ir a <strong>Plugins → Añadir nuevo</strong> y buscar <strong>"WooCommerce"</strong>
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/53_buscar_woocommerce.png" alt="Buscar plugin WooCommerce">
+                <p class="media-caption">Figura 53: Buscar e instalar WooCommerce</p>
+              </div>
+
+              <p>
+                Hacer clic en <strong>Instalar ahora</strong> y luego en <strong>Activar</strong>.
+              </p>
+
+              <h4>Paso 2: Asistente de configuración</h4>
+
+              <p>
+                Al activar WooCommerce, se lanza automáticamente el <strong>Asistente de configuración</strong>
+                (Setup Wizard). Este asistente te guía paso a paso:
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/54_woo_wizard.png" alt="Asistente de configuración de WooCommerce">
+                <p class="media-caption">Figura 54: Asistente de configuración de WooCommerce</p>
+              </div>
+
+              <p><strong>Pantallas del asistente:</strong></p>
+
+              <ol>
+                <li>
+                  <strong>Detalles de la tienda:</strong>
+                  <ul>
+                    <li>Dirección de la tienda (calle, ciudad, país, código postal)</li>
+                    <li>Esto determina impuestos y zonas de envío por defecto</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Sector de la industria:</strong>
+                  <ul>
+                    <li>Tipo de productos que venderás (moda, electrónica, alimentación, servicios, etc.)</li>
+                    <li>WooCommerce sugiere extensiones según el sector</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Tipos de productos:</strong>
+                  <ul>
+                    <li>Productos físicos (requieren envío)</li>
+                    <li>Descargas digitales (ebooks, software, música)</li>
+                    <li>Suscripciones (requiere extensión premium)</li>
+                    <li>Membresías (requiere extensión premium)</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Detalles del negocio:</strong>
+                  <ul>
+                    <li>¿Cuántos productos venderás? (1-10, 11-100, 100+)</li>
+                    <li>¿Ya estás vendiendo? (sí/no)</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Temas:</strong>
+                  <ul>
+                    <li>WooCommerce sugiere temas optimizados para tiendas</li>
+                    <li>Puedes instalar uno o continuar con tu tema actual</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Extensiones recomendadas:</strong>
+                  <ul>
+                    <li>WooCommerce Payments, Mailchimp, Google Ads, etc.</li>
+                    <li>Puedes saltarte esto e instalar extensiones más tarde</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Jetpack:</strong>
+                  <ul>
+                    <li>Plugin complementario de Automattic con estadísticas, CDN, seguridad, etc.</li>
+                    <li>Opcional</li>
+                  </ul>
+                </li>
+              </ol>
+
+              <div class="callout tip">
+                <strong>💡 Puedes saltarte el asistente:</strong> Si lo cierras, puedes acceder a él más tarde desde
+                <strong>WooCommerce → Inicio → Ejecutar el asistente de configuración</strong>.
+              </div>
+
+              <h4>Paso 3: Verificar páginas creadas automáticamente</h4>
+
+              <p>
+                WooCommerce crea automáticamente 4 páginas esenciales:
+              </p>
+
+              <ul>
+                <li><strong>Tienda:</strong> Página principal donde se muestran todos los productos</li>
+                <li><strong>Carrito:</strong> Página del carrito de compra</li>
+                <li><strong>Finalizar compra:</strong> Página del checkout (proceso de pago)</li>
+                <li><strong>Mi cuenta:</strong> Área de cliente (pedidos, direcciones, detalles de cuenta)</li>
+              </ul>
+
+              <p>
+                Ir a <strong>Páginas → Todas las páginas</strong> para verificarlas.
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/55_paginas_woo.png" alt="Páginas creadas por WooCommerce">
+                <p class="media-caption">Figura 55: Páginas esenciales de WooCommerce</p>
+              </div>
+
+              <div class="callout warning">
+                <strong>⚠️ No elimines estas páginas:</strong> WooCommerce las necesita para funcionar. Si las borras,
+                tendrás que recrearlas manualmente y reasignarlas en <strong>WooCommerce → Ajustes → Avanzado</strong>.
+              </div>
+
+              <h3 id="configurar-tienda">Configurar la Tienda</h3>
+
+              <p>
+                Ir a <strong>WooCommerce → Ajustes</strong>
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/56_woo_ajustes.png" alt="Panel de ajustes de WooCommerce">
+                <p class="media-caption">Figura 56: Ajustes de WooCommerce</p>
+              </div>
+
+              <h4>Pestaña: General</h4>
+
+              <ul>
+                <li><strong>Dirección de venta:</strong> Vender a todos los países, países específicos, o solo tu país</li>
+                <li><strong>Dirección de envío:</strong> Enviar a todos los países donde vendes, o restringir</li>
+                <li><strong>Ubicación predeterminada del cliente:</strong> Base de la tienda, geolocalización, o sin ubicación</li>
+                <li><strong>Habilitar impuestos:</strong> ✅ Si aplicas IVA/tax</li>
+                <li><strong>Habilitar códigos de cupones:</strong> ✅ Si usarás cupones de descuento</li>
+                <li><strong>Moneda:</strong> Euro (€), Dólar ($), etc. + opciones de formato (posición del símbolo, separador decimal)</li>
+              </ul>
+
+              <h4>Pestaña: Productos</h4>
+
+              <ul>
+                <li><strong>Página de la tienda:</strong> Elegir qué página se usa como tienda principal</li>
+                <li><strong>Medidas:</strong> Unidades de peso (kg, g, lb) y dimensiones (cm, m, in)</li>
+                <li><strong>Reseñas de producto:</strong> Habilitar/deshabilitar, verificar compra para opinar</li>
+                <li><strong>Inventario:</strong>
+                  <ul>
+                    <li>Gestionar stock (activar si quieres control de inventario)</li>
+                    <li>Retener stock (minutos): Tiempo que se reserva un producto en el carrito</li>
+                    <li>Notificaciones de stock bajo/agotado</li>
+                    <li>Ocultar productos sin stock del catálogo</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h4>Pestaña: Envío</h4>
+
+              <p>
+                Los envíos en WooCommerce se configuran por <strong>zonas</strong>:
+              </p>
+
+              <ol>
+                <li>Crear zona de envío (ej: "España", "Europa", "Internacional")</li>
+                <li>Definir regiones de la zona (países, estados, códigos postales)</li>
+                <li>Añadir métodos de envío a cada zona (tarifa plana, envío gratuito, recogida local, etc.)</li>
+              </ol>
+
+              <div class="media-box">
+                <img src="capturas/57_zonas_envio.png" alt="Configuración de zonas de envío">
+                <p class="media-caption">Figura 57: Zonas de envío</p>
+              </div>
+
+              <p><strong>Métodos de envío más comunes:</strong></p>
+
+              <ul>
+                <li><strong>Tarifa plana:</strong> Precio fijo por envío (ej: 5€)</li>
+                <li><strong>Envío gratuito:</strong> Gratis (opcionalmente con pedido mínimo)</li>
+                <li><strong>Recogida local:</strong> Cliente recoge en tienda física</li>
+                <li><strong>Tarifa por clase de envío:</strong> Diferentes precios según el tipo de producto</li>
+              </ul>
+
+              <div class="callout tip">
+                <strong>💡 Extensiones de envío:</strong> Existen plugins para integrar con transportistas reales
+                (Correos, SEUR, UPS, FedEx, etc.) y calcular envíos automáticamente según peso/dimensiones.
+              </div>
+
+              <h4>Pestaña: Pagos</h4>
+
+              <p>
+                WooCommerce incluye varias <strong>pasarelas de pago</strong> (payment gateways):
+              </p>
+
+              <ul>
+                <li><strong>Transferencia bancaria directa:</strong> Cliente hace transferencia manual (requiere verificación manual del pago)</li>
+                <li><strong>Pago contra reembolso:</strong> Pagar al recibir el pedido</li>
+                <li><strong>Cheque:</strong> Enviar cheque por correo (poco usado hoy)</li>
+              </ul>
+
+              <div class="media-box">
+                <img src="capturas/58_pasarelas_pago.png" alt="Pasarelas de pago disponibles">
+                <p class="media-caption">Figura 58: Pasarelas de pago</p>
+              </div>
+
+              <p>
+                Para aceptar <strong>pagos online con tarjeta</strong>, necesitas extensiones:
+              </p>
+
+              <ul>
+                <li><strong>WooCommerce Payments:</strong> Oficial, integrado con Stripe (solo disponible en ciertos países)</li>
+                <li><strong>Stripe:</strong> Muy popular, fácil de integrar</li>
+                <li><strong>PayPal:</strong> Clásico, conocido por todos</li>
+                <li><strong>Redsys:</strong> Pasarela de bancos españoles (TPV virtual)</li>
+                <li><strong>Bizum:</strong> Pago instantáneo en España (requiere extensión)</li>
+              </ul>
+
+              <div class="callout warning">
+                <strong>⚠️ Certificado SSL obligatorio:</strong> Para aceptar pagos con tarjeta, tu sitio DEBE tener
+                HTTPS (certificado SSL). Las pasarelas de pago lo requieren por seguridad.
+              </div>
+
+              <h4>Pestaña: Cuentas y privacidad</h4>
+
+              <ul>
+                <li><strong>Creación de cuentas de invitado:</strong> Permitir comprar sin registrarse</li>
+                <li><strong>Creación de cuenta al finalizar compra:</strong> Crear cuenta automáticamente al comprar</li>
+                <li><strong>Creación de cuenta en "Mi cuenta":</strong> Permitir registro manual</li>
+                <li><strong>Política de privacidad:</strong> Enlace a tu página de privacidad (RGPD)</li>
+                <li><strong>Política de devoluciones:</strong> Enlace a condiciones de devolución</li>
+              </ul>
+
+              <h4>Pestaña: Emails</h4>
+
+              <p>
+                WooCommerce envía emails automáticos en diferentes momentos:
+              </p>
+
+              <ul>
+                <li><strong>Nuevo pedido:</strong> Email al administrador cuando hay un nuevo pedido</li>
+                <li><strong>Pedido cancelado:</strong> Al administrador cuando se cancela</li>
+                <li><strong>Pedido fallido:</strong> Al administrador cuando el pago falla</li>
+                <li><strong>Procesando pedido:</strong> Al cliente cuando el pedido está en proceso</li>
+                <li><strong>Pedido completado:</strong> Al cliente cuando el pedido se marca como completado</li>
+                <li><strong>Factura del cliente:</strong> Enviar factura/resumen al cliente</li>
+                <li><strong>Nueva cuenta:</strong> Email de bienvenida al registrarse</li>
+                <li><strong>Restablecer contraseña:</strong> Para recuperar contraseña</li>
+              </ul>
+
+              <p>
+                Puedes personalizar cada email (asunto, encabezado, texto, pie).
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/59_emails_woo.png" alt="Configuración de emails de WooCommerce">
+                <p class="media-caption">Figura 59: Emails de WooCommerce</p>
+              </div>
+
+              <h3 id="productos">Gestión de Productos</h3>
+
+              <h4>Crear un producto</h4>
+
+              <p>
+                Ir a <strong>Productos → Añadir nuevo</strong>
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/60_anadir_producto.png" alt="Formulario para añadir nuevo producto">
+                <p class="media-caption">Figura 60: Añadir nuevo producto</p>
+              </div>
+
+              <p><strong>Campos del producto:</strong></p>
+
+              <ul>
+                <li><strong>Nombre del producto:</strong> Título (ej: "Camiseta Básica Negra")</li>
+                <li><strong>Descripción:</strong> Descripción larga y detallada del producto (se muestra en la página del producto)</li>
+                <li><strong>Descripción corta:</strong> Resumen breve (se muestra destacado en la página del producto)</li>
+                <li><strong>Datos del producto:</strong> Panel con pestañas:
+                  <ul>
+                    <li><strong>General:</strong> Precio regular, precio rebajado, impuestos</li>
+                    <li><strong>Inventario:</strong> SKU (código único), gestionar stock, cantidad, disponibilidad</li>
+                    <li><strong>Envío:</strong> Peso, dimensiones, clase de envío</li>
+                    <li><strong>Productos enlazados:</strong> Ventas adicionales (upsells) y ventas cruzadas (cross-sells)</li>
+                    <li><strong>Atributos:</strong> Características como Color, Talla (necesario para productos variables)</li>
+                    <li><strong>Avanzado:</strong> Nota de compra, orden del menú, habilitar reseñas</li>
+                  </ul>
+                </li>
+                <li><strong>Categorías de producto:</strong> Organizar productos (ej: Ropa, Electrónica, Accesorios)</li>
+                <li><strong>Etiquetas de producto:</strong> Tags para filtrar (ej: Oferta, Nuevo, Bestseller)</li>
+                <li><strong>Imagen del producto:</strong> Imagen principal</li>
+                <li><strong>Galería del producto:</strong> Imágenes adicionales que se muestran en miniaturas</li>
+              </ul>
+
+              <div class="callout tip">
+                <strong>💡 Imágenes de calidad:</strong> Usa imágenes de alta resolución (mínimo 800x800px).
+                WooCommerce genera automáticamente miniaturas. Fondo blanco o transparente recomendado para productos.
+              </div>
+
+              <h4>Tipos de productos</h4>
+
+              <p>
+                En el panel "Datos del producto", puedes seleccionar el <strong>tipo de producto</strong>:
+              </p>
+
+              <ul>
+                <li><strong>Producto simple:</strong> Producto estándar, un solo SKU (ej: libro, camiseta de una sola talla)</li>
+                <li><strong>Producto agrupado:</strong> Colección de productos simples vendidos juntos (ej: pack de 3 camisetas)</li>
+                <li><strong>Producto externo/afiliado:</strong> Producto vendido en otro sitio, enlace externo (marketing de afiliados)</li>
+                <li><strong>Producto variable:</strong> Producto con variaciones (ej: camiseta con tallas S, M, L y colores Rojo, Azul, Negro)</li>
+              </ul>
+
+              <div class="media-box">
+                <img src="capturas/61_tipos_productos.png" alt="Tipos de productos en WooCommerce">
+                <p class="media-caption">Figura 61: Tipos de productos</p>
+              </div>
+
+              <h4>Crear producto variable (ejemplo: Camiseta con tallas y colores)</h4>
+
+              <p><strong>Paso 1:</strong> Crear atributos</p>
+
+              <ol>
+                <li>En "Datos del producto", pestaña <strong>Atributos</strong></li>
+                <li>Añadir atributo "Talla" con valores: S | M | L | XL</li>
+                <li>Añadir atributo "Color" con valores: Rojo | Azul | Negro</li>
+                <li>Marcar "Usado para variaciones" en ambos</li>
+                <li>Guardar atributos</li>
+              </ol>
+
+              <div class="media-box">
+                <img src="capturas/62_atributos_producto.png" alt="Configuración de atributos de producto">
+                <p class="media-caption">Figura 62: Atributos de producto</p>
+              </div>
+
+              <p><strong>Paso 2:</strong> Generar variaciones</p>
+
+              <ol>
+                <li>Ir a pestaña <strong>Variaciones</strong></li>
+                <li>Desplegable: "Crear variaciones a partir de todos los atributos"</li>
+                <li>Hacer clic en "Ir"</li>
+                <li>WooCommerce crea automáticamente TODAS las combinaciones (ej: S-Rojo, S-Azul, S-Negro, M-Rojo...)</li>
+              </ol>
+
+              <p><strong>Paso 3:</strong> Configurar cada variación</p>
+
+              <p>
+                Expandir cada variación y configurar:
+              </p>
+
+              <ul>
+                <li>Precio (puede variar por variación)</li>
+                <li>SKU único</li>
+                <li>Stock individual</li>
+                <li>Imagen específica de la variación</li>
+                <li>Peso/dimensiones si varían</li>
+              </ul>
+
+              <div class="media-box">
+                <img src="capturas/63_variaciones.png" alt="Configuración de variaciones de producto">
+                <p class="media-caption">Figura 63: Variaciones de producto</p>
+              </div>
+
+              <div class="callout warning">
+                <strong>⚠️ Variaciones = combinación explosiva:</strong> Ten cuidado con demasiados atributos.
+                3 colores × 4 tallas = 12 variaciones. 10 colores × 6 tallas × 2 materiales = 120 variaciones.
+                Gestionar muchas variaciones puede ser complejo.
+              </div>
+
+              <h4>Gestión de pedidos</h4>
+
+              <p>
+                Ir a <strong>WooCommerce → Pedidos</strong>
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/64_pedidos.png" alt="Lista de pedidos de WooCommerce">
+                <p class="media-caption">Figura 64: Gestión de pedidos</p>
+              </div>
+
+              <p><strong>Estados de pedido:</strong></p>
+
+              <ul>
+                <li><strong>Pendiente de pago:</strong> Pedido creado pero pago no completado</li>
+                <li><strong>Procesando:</strong> Pago recibido, preparando envío</li>
+                <li><strong>En espera:</strong> Pedido pendiente de acción (ej: esperando transferencia bancaria)</li>
+                <li><strong>Completado:</strong> Pedido entregado/finalizado</li>
+                <li><strong>Cancelado:</strong> Pedido cancelado por cliente o administrador</li>
+                <li><strong>Reembolsado:</strong> Pedido devuelto, dinero reembolsado</li>
+                <li><strong>Fallido:</strong> Pago fallido (tarjeta rechazada, etc.)</li>
+              </ul>
+
+              <p>
+                Al hacer clic en un pedido, puedes ver:
+              </p>
+
+              <ul>
+                <li>Productos comprados</li>
+                <li>Datos de facturación y envío del cliente</li>
+                <li>Método de pago</li>
+                <li>Totales (subtotal, envío, impuestos, total)</li>
+                <li>Notas del pedido (comunicación interna o con cliente)</li>
+              </ul>
+
+              <p>
+                Puedes cambiar el estado del pedido manualmente y enviar email de notificación al cliente.
+              </p>
+
+              <div class="callout tip">
+                <strong>💡 Automatización con extensiones:</strong> Existen extensiones para automatizar tareas
+                como imprimir albaranes de envío, generar facturas PDF automáticamente, sincronizar con ERP/CRM,
+                integraciones con transportistas para seguimiento de envíos, etc.
+              </div>
+
+              <h4>Informes de ventas</h4>
+
+              <p>
+                Ir a <strong>WooCommerce → Informes</strong>
+              </p>
+
+              <div class="media-box">
+                <img src="capturas/65_informes_woo.png" alt="Informes de WooCommerce">
+                <p class="media-caption">Figura 65: Informes de ventas</p>
+              </div>
+
+              <p>
+                WooCommerce incluye informes sobre:
+              </p>
+
+              <ul>
+                <li><strong>Ventas por fecha:</strong> Gráfica de ingresos en el tiempo</li>
+                <li><strong>Ventas por producto:</strong> Qué productos se venden más</li>
+                <li><strong>Ventas por categoría:</strong> Categorías más rentables</li>
+                <li><strong>Cupones usados:</strong> Efectividad de campañas de descuento</li>
+                <li><strong>Clientes:</strong> Clientes que más gastan, nuevos vs recurrentes</li>
+                <li><strong>Stock:</strong> Productos con bajo stock, agotados</li>
+              </ul>
+
+              <div class="callout tip">
+                <strong>💡 Google Analytics para WooCommerce:</strong> Instala <strong>Google Analytics</strong>
+                y la extensión <strong>Enhanced Ecommerce</strong> para tracking avanzado de conversiones, embudos
+                de compra, productos vistos, abandonos de carrito, etc.
+              </div>
+            </section>
+        -->
+
+            <!-- ============ ALTERNATIVAS DE INSTALACIÓN ============ -->
+            <!--
+             <section id="alternativas">
+               <h2>Alternativas de Instalación</h2>
+
+               <p>
+                 Aunque este material se centra en la instalación con <strong>Docker</strong> (por su versatilidad,
+                 profesionalidad y cercanía a entornos de producción reales), existen otras opciones para instalar
+                 WordPress en local, especialmente útiles para principiantes o para testing rápido.
+               </p>
+
+               <h3>Local by Flywheel</h3>
+
+               <p>
+                 <strong>Local</strong> (anteriormente Local by Flywheel) es una aplicación de escritorio que permite
+                 crear sitios WordPress locales con un solo clic. Es la opción más simple y visual.
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/66_local_flywheel.png" alt="Interfaz de Local by Flywheel">
+                 <p class="media-caption">Figura 66: Local by Flywheel</p>
+               </div>
+
+               <p><strong>Ventajas:</strong></p>
+
+               <ul>
+                 <li>✅ <strong>Interfaz gráfica muy intuitiva</strong> (cero configuración técnica)</li>
+                 <li>✅ <strong>Instalación de WordPress con 3 clics</strong></li>
+                 <li>✅ <strong>SSL incluido automáticamente</strong> (HTTPS en local)</li>
+                 <li>✅ Crear múltiples sitios WordPress en la misma máquina</li>
+                 <li>✅ Cambiar versión de PHP, servidor web (Nginx/Apache), MySQL fácilmente</li>
+                 <li>✅ Incluye herramientas: Adminer (gestor de BD), MailHog (email testing), WP-CLI</li>
+                 <li>✅ Push/pull a servidores remotos (Flywheel hosting)</li>
+                 <li>✅ Gratuito</li>
+               </ul>
+
+               <p><strong>Desventajas:</strong></p>
+
+               <ul>
+                 <li>❌ Solo para desarrollo local (no para producción)</li>
+                 <li>❌ Interfaz propietaria (no aprendes sobre servidores reales)</li>
+                 <li>❌ Consume más recursos que Docker (cada sitio es una VM completa internamente)</li>
+               </ul>
+
+               <p><strong>Descarga:</strong> <a href="https://localwp.com/" target="_blank">https://localwp.com/</a> (Windows, macOS, Linux)</p>
+
+               <div class="callout tip">
+                 <strong>💡 Ideal para:</strong> Diseñadores, usuarios principiantes, testing rápido de temas/plugins,
+                 desarrollo frontend sin necesidad de configurar servidores.
+               </div>
+
+               <h3>XAMPP</h3>
+
+               <p>
+                 <strong>XAMPP</strong> es un paquete que instala Apache (servidor web), MySQL (base de datos),
+                 PHP y Perl en tu ordenador. Es la solución "clásica" para desarrollo web en local.
+               </p>
+
+               <div class="media-box">
+                 <img src="capturas/67_xampp.png" alt="Panel de control de XAMPP">
+                 <p class="media-caption">Figura 67: Panel de control de XAMPP</p>
+               </div>
+
+               <p><strong>Ventajas:</strong></p>
+
+               <ul>
+                 <li>✅ <strong>Clásico y bien documentado</strong> (miles de tutoriales online)</li>
+                 <li>✅ <strong>Incluye phpMyAdmin</strong> para gestionar bases de datos</li>
+                 <li>✅ Sirve para cualquier proyecto PHP (no solo WordPress)</li>
+                 <li>✅ Control directo sobre Apache, PHP, MySQL</li>
+                 <li>✅ Gratuito y open source</li>
+               </ul>
+
+               <p><strong>Desventajas:</strong></p>
+
+               <ul>
+                 <li>❌ Configuración más manual (archivos de configuración, php.ini, httpd.conf)</li>
+                 <li>❌ Instalación de WordPress NO automática (descargar, copiar archivos, crear BD manualmente)</li>
+                 <li>❌ Sin HTTPS por defecto (requiere configuración adicional de SSL)</li>
+                 <li>❌ Un solo servidor para todos los proyectos (dificulta tener múltiples versiones de PHP)</li>
+                 <li>❌ En Windows puede haber conflictos con Skype, IIS u otros programas que usen puertos 80/443</li>
+               </ul>
+
+               <p><strong>Descarga:</strong> <a href="https://www.apachefriends.org/" target="_blank">https://www.apachefriends.org/</a> (Windows, macOS, Linux)</p>
+
+               <p><strong>Proceso de instalación de WordPress con XAMPP:</strong></p>
+
+               <ol>
+                 <li>Instalar XAMPP</li>
+                 <li>Iniciar Apache y MySQL desde el panel de control de XAMPP</li>
+                 <li>Descargar WordPress desde <a href="https://es.wordpress.org/" target="_blank">wordpress.org</a></li>
+                 <li>Extraer el .zip de WordPress en la carpeta <code>htdocs</code> de XAMPP (ej: <code>C:\xampp\htdocs\mi-wordpress\</code>)</li>
+                 <li>Crear base de datos en phpMyAdmin (<a href="http://localhost/phpmyadmin" target="_blank">http://localhost/phpmyadmin</a>)</li>
+                 <li>Acceder a <code>http://localhost/mi-wordpress/</code> y seguir el asistente de instalación de WordPress</li>
+                 <li>Configurar base de datos (nombre: el que creaste en phpMyAdmin, usuario: <code>root</code>, contraseña: vacía por defecto)</li>
+                 <li>Completar instalación</li>
+               </ol>
+
+               <div class="callout tip">
+                 <strong>💡 Ideal para:</strong> Aprender cómo funciona un servidor web LAMP/WAMP, desarrolladores
+                 que trabajan con múltiples tecnologías PHP (Laravel, CodeIgniter, Drupal, etc.), control total del entorno.
+               </div>
+
+               <h3>Comparativa de métodos de instalación</h3>
+
+               <table>
+                 <thead>
+                   <tr>
+                     <th>Característica</th>
+                     <th>Docker</th>
+                     <th>Local by Flywheel</th>
+                     <th>XAMPP</th>
+                   </tr>
+                 </thead>
+                 <tbody>
+                   <tr>
+                     <td><strong>Facilidad de uso</strong></td>
+                     <td>Media (requiere aprender Docker)</td>
+                     <td>Alta (interfaz visual)</td>
+                     <td>Media-Baja (configuración manual)</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Similitud con producción</strong></td>
+                     <td>Alta (contenedores = producción)</td>
+                     <td>Baja (entorno virtualizado propio)</td>
+                     <td>Media (LAMP/WAMP tradicional)</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Velocidad de instalación</strong></td>
+                     <td>Rápida (con docker-compose.yml listo)</td>
+                     <td>Muy rápida (3 clics)</td>
+                     <td>Lenta (muchos pasos manuales)</td>
+                   </tr>
+                   <tr>
+                     <td><strong>HTTPS en local</strong></td>
+                     <td>Requiere configuración</td>
+                     <td>Automático</td>
+                     <td>Requiere configuración</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Múltiples sitios</strong></td>
+                     <td>Sí (diferentes puertos/compose files)</td>
+                     <td>Sí (muy fácil)</td>
+                     <td>Sí (subcarpetas en htdocs)</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Diferentes versiones PHP</strong></td>
+                     <td>Sí (diferentes imágenes)</td>
+                     <td>Sí (selector visual)</td>
+                     <td>Difícil (requiere reinstalación)</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Aprendizaje profesional</strong></td>
+                     <td>Alto (Docker es estándar industria)</td>
+                     <td>Bajo (herramienta específica WP)</td>
+                     <td>Medio (conceptos de servidor web)</td>
+                   </tr>
+                   <tr>
+                     <td><strong>Consumo de recursos</strong></td>
+                     <td>Bajo (contenedores ligeros)</td>
+                     <td>Alto (VMs completas internas)</td>
+                     <td>Medio</td>
+                   </tr>
+                 </tbody>
+               </table>
+
+               <div class="callout tip">
+                 <strong>💡 Recomendación:</strong> Si estás aprendiendo desarrollo web profesional, usa <strong>Docker</strong>.
+                 Si solo necesitas probar WordPress rápidamente o eres diseñador, usa <strong>Local by Flywheel</strong>.
+                 XAMPP es una buena opción intermedia para entender cómo funcionan los servidores web tradicionales.
+               </div>
+
+               <p>
+                 Con cualquiera de estos métodos, el resultado final es el mismo: un WordPress funcional en local
+                 donde puedes practicar, desarrollar y aprender sin riesgo.
+               </p>
+             </section>
+             -->
     
   
   </main>
